@@ -22,11 +22,11 @@ const registerUser = async ( req, res ) => {
         const { name, email, password, documentType, documentNumber } = req.body ?? {};
        for(const [field,value] of Object.entries({name, documentType,documentNumber,email,password}) ){
         if(value === undefined || value === null || value === ''){
-            return res.status(404).json ({msg :`El campo ${field} es obligatorio`});
+            return res.status(400).json ({msg :`El campo ${field} es obligatorio`});
 
         }
         if (typeof value !== 'string'){
-            return res.status(404).json({msg:`El campo ${field} debe ser texto`})
+            return res.status(400).json({msg:`El campo ${field} debe ser texto`})
         }
 
        } 
@@ -88,10 +88,14 @@ const loginUser = async ( req, res ) => {
 
        
 
-      
-        const userFound = await dbGetUserByEmail( email.trim().toLowerCase(), { withPassword: true } );
+      // Status: null permite que se busque al usuario aunque este ineactivo
+      // withPassword: true permite traer el hash de la contraseña para poder compararla
+        const userFound = await dbGetUserByEmail( email.trim().toLowerCase(), { 
+            status: null,
+            withPassword: true } );
 
         // Mismo mensaje si el correo no existe o la contraseña es incorrecta:
+        // Verfica la contraseña solo si el usuario existe,
         // asi no se revela que correos estan registrados.
         const isValid = userFound
             ? await verifyPassword( password, userFound.password )
@@ -100,6 +104,10 @@ const loginUser = async ( req, res ) => {
         if ( ! isValid ) {
             return res.status( 401 ).json({ msg: 'Credenciales invalidas' });
         }
+
+        if(!userFound.status){
+                return res.status(403).json({msg:`Usuario inactivo, contacte al administrador`})
+            }
 
         const token = generateToken( buildPayload( userFound ) );
 
@@ -120,7 +128,7 @@ const renewToken = ( req, res ) => {
     const userFound = req.userFound;        // Lo dejo authMiddleware
 
     return res.json({
-        msg: 'Sesión válida',
+        msg: 'Sesion valida',
         token: generateToken( buildPayload( userFound ) ),
         data: userFound
     });
@@ -159,7 +167,7 @@ const deleteUser = async(req, res) => {
             const deleteUser = await dbDeleteUserById(id);
 
             if(!deleteUser){
-                res.status(404).json({msg:  `Usuario no encontrado`});
+               return res.status(404).json({msg:  `Usuario no encontrado`});
             }
 
             return res.status(200).json({msg:`Usuario eliminado correctamente`})

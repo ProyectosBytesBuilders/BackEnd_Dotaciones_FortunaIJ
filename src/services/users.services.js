@@ -11,7 +11,12 @@ const dbDeleteUserById = async(id) => {
 
 // Buscar por correo. withPassword: true solo para el login (necesita el hash para comparar).
 const dbGetUserByEmail = async ( email, { status = true, withPassword = false } = {} ) => {
-    const query = UserModel.findOne({ email, status });
+    const filter = {email};
+
+    if(status !== null && status !== undefined){
+        filter.status = status;
+    }
+        const query = UserModel.findOne(filter);
 
     if ( withPassword ) query.select( '+password' );
 
