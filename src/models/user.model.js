@@ -57,6 +57,7 @@ const UserSchema = new Schema(
             required: [ true, 'La contraseña es obligatoria' ],
             select: false
         },
+
         
         role: {
             type: String,
@@ -70,6 +71,20 @@ const UserSchema = new Schema(
             type: Boolean,
             default: true
         },
+
+        resetPasswordToken:{
+            type: String,
+            default: null,
+            select: false
+        },
+
+        resetPasswordExpires:{
+            type: Date,
+            default: null, 
+            select: false
+        },
+        
+
         // null: se registró solo. ObjectId: lo creó un Gerente General.
         createdBy: {
             type: Schema.Types.ObjectId,

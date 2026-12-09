@@ -28,9 +28,19 @@ const dbGetUserById = async ( id, status = true ) => {
     return await UserModel.findOne({ _id: id, status });
 }
 
+
+const dbGetUserByResetToken = async(hashedToken) => {
+    return await UserModel.findOne({
+        resetPasswordToken: hashedToken,
+        resetPasswordExpires: {$gt: Date.now()},
+        status: true
+    }).select('+password +resetPasswordToken +resetPasswordExpires');
+}
+
 export {
     dbCreateUser,
     dbGetUserByEmail,
     dbGetUserById,
-    dbDeleteUserById
+    dbDeleteUserById,
+    dbGetUserByResetToken
 }
