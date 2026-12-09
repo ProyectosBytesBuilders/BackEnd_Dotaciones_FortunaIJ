@@ -1,0 +1,3689 @@
+{
+  "info": {
+    "_postman_id": "f3e8c2d1-9a4b-4c6e-8d1a-5b2e9c7f4a01",
+    "name": "Dotaciones FortunaIJ - API REST & Pruebas de Errores",
+    "description": "Colección completa de pruebas funcionales y de manejo de errores para el BackEnd de Dotaciones FortunaIJ.\n1. Seleccionar el entorno Dotaciones_FortunaIJ_Local (baseUrl = http://localhost:3000).\n2. Tener MongoDB activo y el servidor corriendo (npm run dev o npm start).\n3. Haber ejecutado npm run seed:gerente y configurado gerenteEmail / gerentePassword en el entorno.\n4. Ejecutar en orden (00 -> 04) para encadenar tokens e IDs automáticamente.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "00 - Sistema y Errores Globales",
+      "description": "Verificación de disponibilidad del servidor y manejo global de rutas inexistentes (404) y JSON mal formado (400).",
+      "item": [
+        {
+          "name": "OK - Health check del servidor",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "health"
+              ]
+            },
+            "description": "Verifica que el servidor Express esté arriba y respondiendo."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Devuelve mensaje de funcionamiento\", () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.msg).to.eql(\"Servidor de Dotaciones FortunaIJ funcionando\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR 404 - Ruta no encontrada",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ruta-inexistente",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ruta-inexistente"
+              ]
+            },
+            "description": "Valida el middleware final 404 en src/index.js."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 404 Not Found\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"Devuelve formato { msg } con método y URL\", () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.msg).to.include(\"GET\");",
+                  "  pm.expect(json.msg).to.include(\"no encontrada\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR 400 - JSON mal formado en el body",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Valida el middleware de error global (entity.parse.failed) en src/index.js.",
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"email\": \"test@correo.com\", \"password\": ",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 400 Bad Request\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Informa JSON inválido\", () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.msg).to.eql(\"El cuerpo de la petición no es un JSON válido\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "01 - Autenticación (/api/auth)",
+      "description": "Registro público (siempre crea CLIENTE), inicio de sesión y renovación de JWT, junto con sus casos de error 400 y 401.",
+      "item": [
+        {
+          "name": "OK 201 - Registro público de Cliente",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "description": "Registra un usuario nuevo. Aunque el body envíe role: GERENTE_GENERAL, el controlador fuerza role: CLIENTE.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{clientName}}\",\n  \"email\": \"{{clientEmail}}\",\n  \"password\": \"{{clientPassword}}\",\n  \"role\": \"GERENTE_GENERAL\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const ts = Date.now();",
+                  "pm.environment.set(\"clientEmail\", `cliente.qa.${ts}@correo.co`);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 201 Created\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Siempre asigna rol CLIENTE y devuelve token sin password\", () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.token).to.be.a(\"string\").and.not.empty;",
+                  "  pm.expect(json.data.role).to.eql(\"CLIENTE\");",
+                  "  pm.expect(json.data).to.not.have.property(\"password\");",
+                  "  pm.environment.set(\"clientToken\", json.token);",
+                  "  pm.environment.set(\"clientId\", json.data._id);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR 400 - Registro sin campos obligatorios",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Solo Nombre\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 400 Bad Request\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Mensaje indica campos obligatorios\", () => {",
+                  "  pm.expect(pm.response.json().msg).to.eql(\"Los campos name, email y password son obligatorios\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR 400 - Registro con tipos no texto (Inyección NoSQL)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Usuario Test\",\n  \"email\": {\n    \"$ne\": null\n  },\n  \"password\": \"{{clientPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 400 Bad Request\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Rechaza valores que no son string\", () => {",
+                  "  pm.expect(pm.response.json().msg).to.eql(\"Los campos name, email y password deben ser texto\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR 400 - Registro con contraseña débil",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "description": "Dispara validación de passwordRegex y devuelve { password: \"...\" }.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Usuario Debil\",\n  \"email\": \"debil@correo.co\",\n  \"password\": \"123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 400 Bad Request\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Devuelve error en clave password\", () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json).to.have.property(\"password\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR 400 - Registro con formato de email y nombre inválidos (Mongoose)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"AB\",\n  \"email\": \"correo-sin-arroba\",\n  \"password\": \"{{clientPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 400 Bad Request\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Devuelve errores por campo de Mongoose\", () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json).to.have.property(\"name\");",
+                  "  pm.expect(json).to.have.property(\"email\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR 400 - Registro con correo duplicado (Mongo E11000)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Usuario Duplicado\",\n  \"email\": \"{{clientEmail}}\",\n  \"password\": \"{{clientPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 400 Bad Request\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Devuelve error de unicidad en campo email\", () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json).to.have.property(\"email\");",
+                  "  pm.expect(json.email).to.include(\"ya se encuentra registrado\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "OK 200 - Login Cliente",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{clientEmail}}\",\n  \"password\": \"{{clientPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Guarda clientToken válido\", () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.token).to.be.a(\"string\").and.not.empty;",
+                  "  pm.environment.set(\"clientToken\", json.token);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "OK 200 - Login Gerente General",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Inicia sesión con el Gerente General creado mediante npm run seed:gerente.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{gerenteEmail}}\",\n  \"password\": \"{{gerentePassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Verifica rol autorizado y guarda gerenteToken\", () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect([\"GERENTE_GENERAL\", \"ADMIN_INVENTARIO\"]).to.include(json.data.role);",
+                  "  pm.environment.set(\"gerenteToken\", json.token);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR 400 - Login sin campos obligatorios",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{clientEmail}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 400 Bad Request\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Informa campos obligatorios\", () => {",
+                  "  pm.expect(pm.response.json().msg).to.eql(\"Los campos email y password son obligatorios\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR 400 - Login con tipos no texto (Inyección NoSQL)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": {\n    \"$gt\": \"\"\n  },\n  \"password\": \"Uno23#56789\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 400 Bad Request\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Rechaza payload no string\", () => {",
+                  "  pm.expect(pm.response.json().msg).to.eql(\"Los campos email y password deben ser texto\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR 401 - Login con credenciales inválidas",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{clientEmail}}\",\n  \"password\": \"PasswordIncorrecta1#\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 401 Unauthorized\", () => pm.response.to.have.status(401));",
+                  "pm.test(\"Devuelve Credenciales inválidas\", () => {",
+                  "  pm.expect(pm.response.json().msg).to.eql(\"Credenciales inválidas\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "OK 200 - Renovar token válido",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/renew-token",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "renew-token"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{clientToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Devuelve nuevo token y datos de sesión\", () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.msg).to.eql(\"Sesión válida\");",
+                  "  pm.expect(json.token).to.be.a(\"string\").and.not.empty;",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR 401 - Renovar token sin header Authorization",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/renew-token",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "renew-token"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 401 Unauthorized\", () => pm.response.to.have.status(401));",
+                  "pm.test(\"Exige header Bearer\", () => {",
+                  "  pm.expect(pm.response.json().msg).to.include(\"Falta el token\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR 401 - Renovar token con JWT inválido o alterado",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/renew-token",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "renew-token"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "token.jwt.invalido",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 401 Unauthorized\", () => pm.response.to.have.status(401));",
+                  "pm.test(\"Rechaza token inválido\", () => {",
+                  "  pm.expect(pm.response.json().msg).to.eql(\"Token inválido o expirado\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "02 - Proveedores (/api/suppliers)",
+      "description": "CRUD completo con borrado lógico y restauración de proveedores. Exclusivo para GERENTE_GENERAL y ADMIN_INVENTARIO.",
+      "item": [
+        {
+          "name": "OK 201 - Crear proveedor",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/suppliers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "suppliers"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{supplierName}}\",\n  \"nit\": \"{{supplierNit}}\",\n  \"contactName\": \"Laura Méndez\",\n  \"phone\": \"3105551234\",\n  \"email\": \"ventas@textilesfortuna.co\",\n  \"address\": \"Calle 45 # 12-30, Medellín\",\n  \"suppliedMaterials\": [\n    \"Tela Dril\",\n    \"Hilo Poliéster\",\n    \"Botones Metálicos\"\n  ],\n  \"notes\": \"Proveedor principal de prueba QA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const ts = Date.now().toString().slice(-6);",
+                  "pm.environment.set(\"supplierName\", `Textiles Fortuna QA ${ts} S.A.S.`);",
+                  "pm.environment.set(\"supplierNit\", `900${ts}-7`);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 201 Created\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Guarda supplierId\", () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.data._id).to.be.a(\"string\");",
+                  "  pm.environment.set(\"supplierId\", json.data._id);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR 403 - Crear proveedor con rol CLIENTE",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/suppliers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "suppliers"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{clientToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Proveedor No Autorizado\",\n  \"phone\": \"3001234567\",\n  \"suppliedMaterials\": [\n    \"Tela\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 403 Forbidden\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"Mensaje indica rol no autorizado\", () => {",
+                  "  pm.expect(pm.response.json().msg).to.include(\"CLIENTE no está autorizado\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR 400 - Crear proveedor sin name o phone",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/suppliers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "suppliers"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"phone\": \"3001234567\",\n  \"suppliedMaterials\": [\n    \"Tela\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 400 Bad Request\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Valida name y phone obligatorios\", () => {",
+                  "  pm.expect(pm.response.json().msg).to.eql(\"Los campos name y phone son obligatorios y deben ser texto\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR 400 - Crear proveedor sin suppliedMaterials válidos",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/suppliers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "suppliers"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Proveedor Sin Materiales\",\n  \"phone\": \"3001234567\",\n  \"suppliedMaterials\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 400 Bad Request\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Exige arreglo suppliedMaterials no vacío\", () => {",
+                  "  pm.expect(pm.response.json().msg).to.eql(\"Debe indicar al menos un material en el arreglo suppliedMaterials\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR 400 - Crear proveedor con validación Mongoose (teléfono corto y email inválido)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/suppliers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "suppliers"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Proveedor Datos Malos\",\n  \"phone\": \"123\",\n  \"email\": \"email-invalido\",\n  \"suppliedMaterials\": [\n    \"Tela\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 400 Bad Request\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Devuelve errores por campo de Mongoose\", () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json).to.have.property(\"phone\");",
+                  "  pm.expect(json).to.have.property(\"email\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR 400 - Crear proveedor con nombre duplicado",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/suppliers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "suppliers"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{supplierName}}\",\n  \"phone\": \"3105559999\",\n  \"suppliedMaterials\": [\n    \"Tela\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 400 Bad Request\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Informa duplicado en name\", () => {",
+                  "  pm.expect(pm.response.json()).to.have.property(\"name\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "OK 200 - Listar proveedores con filtros y paginación",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/suppliers?search=Textiles&status=true&page=1&limit=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "suppliers"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "Textiles"
+                },
+                {
+                  "key": "status",
+                  "value": "true"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Incluye data y pagination\", () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.data).to.be.an(\"array\");",
+                  "  pm.expect(json.pagination).to.have.property(\"total\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "OK 200 - Consultar proveedor por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/suppliers/{{supplierId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "suppliers",
+                "{{supplierId}}"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Devuelve el proveedor solicitado\", () => {",
+                  "  pm.expect(pm.response.json().data._id).to.eql(pm.environment.get(\"supplierId\"));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR 400 - Consultar proveedor con ID inválido",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/suppliers/{{invalidId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "suppliers",
+                "{{invalidId}}"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 400 Bad Request\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Informa formato inválido\", () => {",
+                  "  pm.expect(pm.response.json().msg).to.eql(\"El identificador del proveedor no es válido\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR 404 - Consultar proveedor inexistente",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/suppliers/{{nonExistentId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "suppliers",
+                "{{nonExistentId}}"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 404 Not Found\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"Informa Proveedor no encontrado\", () => {",
+                  "  pm.expect(pm.response.json().msg).to.eql(\"Proveedor no encontrado\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "OK 200 - Actualizar proveedor",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/suppliers/{{supplierId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "suppliers",
+                "{{supplierId}}"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contactName\": \"Carlos Ramírez\",\n  \"phone\": \"3205558899\",\n  \"suppliedMaterials\": [\n    \"Tela Dril\",\n    \"Tela Antifluido\",\n    \"Hilo Poliéster\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Actualiza campos correctamente\", () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.data.contactName).to.eql(\"Carlos Ramírez\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR 404 - Actualizar proveedor inexistente",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/suppliers/{{nonExistentId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "suppliers",
+                "{{nonExistentId}}"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contactName\": \"No Existe\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 404 Not Found\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"Informa Proveedor no encontrado\", () => {",
+                  "  pm.expect(pm.response.json().msg).to.eql(\"Proveedor no encontrado\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "OK 200 - Desactivar proveedor (borrado lógico)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/suppliers/{{supplierId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "suppliers",
+                "{{supplierId}}"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Marca status en false\", () => {",
+                  "  pm.expect(pm.response.json().data.status).to.eql(false);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR 404 - Desactivar proveedor ya inactivo",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/suppliers/{{supplierId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "suppliers",
+                "{{supplierId}}"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 404 Not Found\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"Informa que no existe o ya está inactivo\", () => {",
+                  "  pm.expect(pm.response.json().msg).to.eql(\"Proveedor no encontrado o ya se encuentra inactivo\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "OK 200 - Reactivar proveedor",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/suppliers/{{supplierId}}/restore",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "suppliers",
+                "{{supplierId}}",
+                "restore"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Marca status en true\", () => {",
+                  "  pm.expect(pm.response.json().data.status).to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR 404 - Reactivar proveedor ya activo",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/suppliers/{{supplierId}}/restore",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "suppliers",
+                "{{supplierId}}",
+                "restore"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 404 Not Found\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"Informa que no existe o ya está activo\", () => {",
+                  "  pm.expect(pm.response.json().msg).to.eql(\"Proveedor no encontrado o ya está activo\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "03 - Productos y Materiales (/api/products)",
+      "description": "Gestión de catálogo de materiales y dotaciones. Consulta permitida para todos los roles autenticados (con ocultamiento de costos para CLIENTE); escritura exclusiva para GERENTE_GENERAL y ADMIN_INVENTARIO.",
+      "item": [
+        {
+          "name": "OK 201 - Crear material con stock inicial",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"{{productCode}}\",\n  \"name\": \"Tela Dril Industrial QA\",\n  \"description\": \"Tela resistente para confección de overoles\",\n  \"category\": \"TELAS\",\n  \"material\": \"Algodón 100%\",\n  \"color\": \"Azul Marino\",\n  \"size\": \"N/A\",\n  \"unit\": \"METRO\",\n  \"stock\": 50,\n  \"minStock\": 10,\n  \"unitPrice\": 18500,\n  \"location\": \"Estante A-1\",\n  \"supplier\": \"{{supplierId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const ts = Date.now().toString().slice(-6);",
+                  "pm.environment.set(\"productCode\", `TEL-QA-${ts}`);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 201 Created\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Guarda productId y verifica stock\", () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.data.stock).to.eql(50);",
+                  "  pm.environment.set(\"productId\", json.data._id);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR 403 - Crear material con rol CLIENTE",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{clientToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"TEST-403\",\n  \"name\": \"Camisa Prueba\",\n  \"category\": \"CAMISAS\",\n  \"material\": \"Algodón\",\n  \"color\": \"Blanco\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 403 Forbidden\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR 400 - Crear material sin campos obligatorios",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"INC-001\",\n  \"name\": \"Incompleto\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 400 Bad Request\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Exige code, name, category, material y color\", () => {",
+                  "  pm.expect(pm.response.json().msg).to.include(\"son obligatorios\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR 400 - Crear material con categoría inválida",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"CAT-INV-01\",\n  \"name\": \"Material Cat Inválida\",\n  \"category\": \"ZAPATOS\",\n  \"material\": \"Cuero\",\n  \"color\": \"Negro\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 400 Bad Request\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Informa categorías permitidas\", () => {",
+                  "  pm.expect(pm.response.json().msg).to.include(\"Categoría inválida\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR 400 - Crear material con unidad inválida",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"UNI-INV-01\",\n  \"name\": \"Material Unidad Inválida\",\n  \"category\": \"TELAS\",\n  \"material\": \"Algodón\",\n  \"color\": \"Azul\",\n  \"unit\": \"LITRO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 400 Bad Request\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Informa unidades permitidas\", () => {",
+                  "  pm.expect(pm.response.json().msg).to.include(\"Unidad inválida\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR 400 - Crear material con valores negativos",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"NEG-001\",\n  \"name\": \"Stock Negativo\",\n  \"category\": \"TELAS\",\n  \"material\": \"Algodón\",\n  \"color\": \"Rojo\",\n  \"stock\": -5,\n  \"minStock\": 5,\n  \"unitPrice\": 1000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 400 Bad Request\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Rechaza números negativos\", () => {",
+                  "  pm.expect(pm.response.json().msg).to.include(\"mayores o iguales a 0\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR 400 - Crear material con código duplicado",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"{{productCode}}\",\n  \"name\": \"Material Duplicado\",\n  \"category\": \"TELAS\",\n  \"material\": \"Algodón\",\n  \"color\": \"Negro\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 400 Bad Request\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Devuelve error en clave code\", () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json).to.have.property(\"code\");",
+                  "  pm.expect(json.code).to.include(\"Ya existe un material registrado\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR 404 - Crear material con proveedor inexistente",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"SUP-404-01\",\n  \"name\": \"Material Sin Proveedor\",\n  \"category\": \"INSUMOS\",\n  \"material\": \"Plástico\",\n  \"color\": \"Blanco\",\n  \"supplier\": \"{{nonExistentId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 404 Not Found\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"Informa proveedor inexistente o inactivo\", () => {",
+                  "  pm.expect(pm.response.json().msg).to.eql(\"El proveedor especificado no existe o está inactivo\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "OK 200 - Consultar inventario (Rol Gerente)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products?category=TELAS&page=1&limit=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "TELAS"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Gerente ve campos internos (unitPrice, minStock)\", () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.data).to.be.an(\"array\").and.not.empty;",
+                  "  pm.expect(json.data[0]).to.have.property(\"unitPrice\");",
+                  "  pm.expect(json.data[0]).to.have.property(\"minStock\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "OK 200 - Consultar catálogo (Rol Cliente oculta costos)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{clientToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Cliente NO ve unitPrice, minStock, location ni supplier\", () => {",
+                  "  const json = pm.response.json();",
+                  "  if (json.data.length > 0) {",
+                  "    pm.expect(json.data[0]).to.not.have.property(\"unitPrice\");",
+                  "    pm.expect(json.data[0]).to.not.have.property(\"minStock\");",
+                  "    pm.expect(json.data[0]).to.not.have.property(\"location\");",
+                  "    pm.expect(json.data[0]).to.not.have.property(\"supplier\");",
+                  "  }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR 400 - Consultar productos con filtro supplier inválido",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products?supplier={{invalidId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "supplier",
+                  "value": "{{invalidId}}"
+                }
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 400 Bad Request\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Informa formato inválido del filtro\", () => {",
+                  "  pm.expect(pm.response.json().msg).to.eql(\"El filtro de proveedor no tiene un formato válido\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "OK 200 - Consultar detalle de material por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/{{productId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "{{productId}}"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Coincide ID del material\", () => {",
+                  "  pm.expect(pm.response.json().data._id).to.eql(pm.environment.get(\"productId\"));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR 400 - Consultar material con ID inválido",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/{{invalidId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "{{invalidId}}"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 400 Bad Request\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Informa ID inválido\", () => {",
+                  "  pm.expect(pm.response.json().msg).to.eql(\"El identificador del material no es válido\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR 404 - Consultar material inexistente",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/{{nonExistentId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "{{nonExistentId}}"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 404 Not Found\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "OK 200 - Actualizar metadatos del material",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/{{productId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "{{productId}}"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Tela dril reforzada actualizada por QA\",\n  \"location\": \"Estante B-2\",\n  \"unitPrice\": 19200\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Actualiza unitPrice y location\", () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.data.unitPrice).to.eql(19200);",
+                  "  pm.expect(json.data.location).to.eql(\"Estante B-2\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR 400 - Intentar modificar stock directamente en PUT",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/{{productId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "{{productId}}"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stock\": 999\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 400 Bad Request\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Bloquea modificación directa de stock\", () => {",
+                  "  pm.expect(pm.response.json().msg).to.include(\"No se permite modificar el stock directamente\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "OK 200 - Configurar stock mínimo (minStock)",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/{{productId}}/min-stock",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "{{productId}}",
+                "min-stock"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"minStock\": 15\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Actualiza minStock a 15\", () => {",
+                  "  pm.expect(pm.response.json().data.minStock).to.eql(15);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR 400 - Configurar minStock negativo",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/{{productId}}/min-stock",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "{{productId}}",
+                "min-stock"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"minStock\": -1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 400 Bad Request\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Exige minStock >= 0\", () => {",
+                  "  pm.expect(pm.response.json().msg).to.include(\"mayor o igual a 0\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "OK 200 - Desactivar material (borrado lógico)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/{{productId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "{{productId}}"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Marca status en false\", () => {",
+                  "  pm.expect(pm.response.json().data.status).to.eql(false);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR 404 - Desactivar material ya eliminado",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/{{productId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "{{productId}}"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 404 Not Found\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "OK 200 - Reactivar material",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/{{productId}}/restore",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "{{productId}}",
+                "restore"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Marca status en true\", () => {",
+                  "  pm.expect(pm.response.json().data.status).to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR 404 - Reactivar material ya activo",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/{{productId}}/restore",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "{{productId}}",
+                "restore"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 404 Not Found\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "04 - Inventario, Movimientos y Alertas (/api/inventory)",
+      "description": "Entradas, salidas, consumo en producción, ajustes físicos, Kardex, alertas de bajo stock, resumen y verificación de disponibilidad. Exclusivo para GERENTE_GENERAL y ADMIN_INVENTARIO.",
+      "item": [
+        {
+          "name": "OK 201 - Registrar entrada de inventario",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/inventory/movements/entry",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "inventory",
+                "movements",
+                "entry"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": \"{{productId}}\",\n  \"quantity\": 20,\n  \"unitCost\": 19500,\n  \"supplierId\": \"{{supplierId}}\",\n  \"referenceDocument\": \"FAC-QA-001\",\n  \"reason\": \"Compra de reposición prueba Postman\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 201 Created\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Incrementa stock a 70 y crea movimiento ENTRADA\", () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.data.product.stock).to.eql(70);",
+                  "  pm.expect(json.data.movement.type).to.eql(\"ENTRADA\");",
+                  "  pm.expect(json.data.movement.previousStock).to.eql(50);",
+                  "  pm.expect(json.data.movement.newStock).to.eql(70);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR 400 - Entrada con quantity <= 0",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/inventory/movements/entry",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "inventory",
+                "movements",
+                "entry"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": \"{{productId}}\",\n  \"quantity\": 0,\n  \"reason\": \"Cantidad inválida\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 400 Bad Request\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Exige quantity > 0\", () => {",
+                  "  pm.expect(pm.response.json().msg).to.eql(\"La cantidad (quantity) debe ser un número mayor a 0\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR 400 - Entrada sin reason",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/inventory/movements/entry",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "inventory",
+                "movements",
+                "entry"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": \"{{productId}}\",\n  \"quantity\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 400 Bad Request\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Exige reason\", () => {",
+                  "  pm.expect(pm.response.json().msg).to.eql(\"El motivo de la entrada (reason) es obligatorio\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR 404 - Entrada para producto inexistente",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/inventory/movements/entry",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "inventory",
+                "movements",
+                "entry"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": \"{{nonExistentId}}\",\n  \"quantity\": 5,\n  \"reason\": \"Prueba 404\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 404 Not Found\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "OK 201 - Registrar salida de inventario",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/inventory/movements/exit",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "inventory",
+                "movements",
+                "exit"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": \"{{productId}}\",\n  \"quantity\": 10,\n  \"referenceDocument\": \"REM-QA-010\",\n  \"reason\": \"Despacho interno de prueba\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 201 Created\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Descuenta stock a 60\", () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.data.product.stock).to.eql(60);",
+                  "  pm.expect(json.data.movement.type).to.eql(\"SALIDA\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR 400 - Salida con stock insuficiente",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/inventory/movements/exit",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "inventory",
+                "movements",
+                "exit"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": \"{{productId}}\",\n  \"quantity\": 99999,\n  \"reason\": \"Salida mayor al stock disponible\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 400 Bad Request\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Informa Stock insuficiente y availableStock\", () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.msg).to.include(\"Stock insuficiente\");",
+                  "  pm.expect(json).to.have.property(\"availableStock\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "OK 201 - Registrar uso de material en producción",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/inventory/movements/production",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "inventory",
+                "movements",
+                "production"
+              ]
+            },
+            "description": "Consume 48 unidades dejando stock en 12 (<= minStock 15) para disparar alerta de STOCK_BAJO.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": \"{{productId}}\",\n  \"quantity\": 48,\n  \"colorUsed\": \"Azul Marino\",\n  \"productionOrder\": \"OP-2026-001\",\n  \"referenceDocument\": \"OT-001\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 201 Created\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Descuenta stock a 12 y registra colorUsed\", () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.data.product.stock).to.eql(12);",
+                  "  pm.expect(json.data.movement.type).to.eql(\"PRODUCCION\");",
+                  "  pm.expect(json.data.movement.colorUsed).to.eql(\"Azul Marino\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR 400 - Producción sin colorUsed obligatorio",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/inventory/movements/production",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "inventory",
+                "movements",
+                "production"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": \"{{productId}}\",\n  \"quantity\": 5,\n  \"productionOrder\": \"OP-2026-002\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 400 Bad Request\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Exige colorUsed\", () => {",
+                  "  pm.expect(pm.response.json().msg).to.eql(\"El color del material utilizado en producción (colorUsed) es obligatorio\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "OK 201 - Registrar ajuste físico de inventario",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/inventory/movements/adjustment",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "inventory",
+                "movements",
+                "adjustment"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": \"{{productId}}\",\n  \"newStock\": 10,\n  \"referenceDocument\": \"ACTA-CONC-01\",\n  \"reason\": \"Conteo físico detectó 2 metros con defecto de fábrica\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 201 Created\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Ajusta stock a 10 y registra diferencia 2\", () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.data.product.stock).to.eql(10);",
+                  "  pm.expect(json.data.movement.type).to.eql(\"AJUSTE\");",
+                  "  pm.expect(json.data.movement.quantity).to.eql(2);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR 400 - Ajuste con newStock igual al stock actual",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/inventory/movements/adjustment",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "inventory",
+                "movements",
+                "adjustment"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": \"{{productId}}\",\n  \"newStock\": 10,\n  \"reason\": \"Sin cambio real de stock\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 400 Bad Request\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Rechaza ajuste sin diferencia\", () => {",
+                  "  pm.expect(pm.response.json().msg).to.include(\"es igual al stock actual\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "OK 200 - Consultar historial general de movimientos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/inventory/movements?productId={{productId}}&page=1&limit=15",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "inventory",
+                "movements"
+              ],
+              "query": [
+                {
+                  "key": "productId",
+                  "value": "{{productId}}"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "15"
+                }
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Retorna movimientos del producto\", () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.data).to.be.an(\"array\").and.not.empty;",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR 400 - Historial con filtro productId inválido",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/inventory/movements?productId={{invalidId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "inventory",
+                "movements"
+              ],
+              "query": [
+                {
+                  "key": "productId",
+                  "value": "{{invalidId}}"
+                }
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 400 Bad Request\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Informa filtro inválido\", () => {",
+                  "  pm.expect(pm.response.json().msg).to.eql(\"El filtro productId no es válido\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "OK 200 - Kardex de un material específico",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/inventory/movements/product/{{productId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "inventory",
+                "movements",
+                "product",
+                "{{productId}}"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Incluye cabecera product y listado de movimientos\", () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.product._id).to.eql(pm.environment.get(\"productId\"));",
+                  "  pm.expect(json.data).to.be.an(\"array\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR 404 - Kardex de material inexistente",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/inventory/movements/product/{{nonExistentId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "inventory",
+                "movements",
+                "product",
+                "{{nonExistentId}}"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 404 Not Found\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "OK 200 - Alertas de stock bajo o agotado",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/inventory/alerts/low-stock",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "inventory",
+                "alerts",
+                "low-stock"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Incluye alerta del producto con stock 10 <= minStock 15\", () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.totalAlerts).to.be.above(0);",
+                  "  const pid = pm.environment.get(\"productId\");",
+                  "  const found = json.data.find(a => a._id === pid);",
+                  "  pm.expect(found).to.be.an(\"object\");",
+                  "  pm.expect(found.alertLevel).to.eql(\"STOCK_BAJO\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "OK 200 - Resumen ejecutivo de inventario",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/inventory/summary",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "inventory",
+                "summary"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Incluye kpis, byCategory, topProductionMaterials y recentMovements\", () => {",
+                  "  const d = pm.response.json().data;",
+                  "  pm.expect(d).to.have.all.keys(\"kpis\", \"byCategory\", \"topProductionMaterials\", \"recentMovements\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "OK 200 - Verificar disponibilidad para pedido",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/inventory/check-availability",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "inventory",
+                "check-availability"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    {\n      \"productId\": \"{{productId}}\",\n      \"quantity\": 5\n    },\n    {\n      \"productId\": \"{{nonExistentId}}\",\n      \"quantity\": 2\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Evalúa disponibilidad por ítem\", () => {",
+                  "  const d = pm.response.json().data;",
+                  "  pm.expect(d.canFulfillOrder).to.eql(false);",
+                  "  pm.expect(d.items[0].hasEnoughStock).to.eql(true);",
+                  "  pm.expect(d.items[1].found).to.eql(false);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR 400 - Verificar disponibilidad con items vacío o inválido",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/inventory/check-availability",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "inventory",
+                "check-availability"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{gerenteToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 400 Bad Request\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Exige arreglo items no vacío\", () => {",
+                  "  pm.expect(pm.response.json().msg).to.include(\"Debe enviar un arreglo items\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR 403 - Acceso denegado a Inventario con rol CLIENTE",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/inventory/summary",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "inventory",
+                "summary"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{clientToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status es 403 Forbidden\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"Bloquea acceso a rol CLIENTE\", () => {",
+                  "  pm.expect(pm.response.json().msg).to.include(\"CLIENTE no está autorizado\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
