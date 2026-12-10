@@ -1,0 +1,16 @@
+import {Schema,model} from 'mongoose';
+const id=(indexed=true)=>({type:Schema.Types.ObjectId,ref:'user',required:true,...(indexed?{index:true}:{})});
+const opts={timestamps:true,versionKey:false};
+const favorite=new Schema({user:id(),product:{type:Schema.Types.ObjectId,ref:'product',required:true}},opts);
+favorite.index({user:1,product:1},{unique:true});
+const read=new Schema({user:id(),key:{type:String,required:true,maxlength:150}},opts);
+read.index({user:1,key:1},{unique:true});
+const ret=new Schema({user:id(),order:{type:Schema.Types.ObjectId,ref:'order',required:true,unique:true},reason:{type:String,required:true,minlength:10,maxlength:500},status:{type:String,enum:['SOLICITADA','APROBADA','RECHAZADA','RECIBIDA'],default:'SOLICITADA'},reviewedBy:{type:Schema.Types.ObjectId,ref:'user'},note:{type:String,maxlength:500},receivedAt:Date,restocked:{type:Boolean,default:false}},opts);
+const audit=new Schema({user:id(),role:{type:String,required:true},actorName:{type:String,maxlength:120},action:{type:String,required:true,maxlength:100},resource:{type:String,required:true,maxlength:100},target:{type:String,maxlength:80},status:Number},opts);
+const verification=new Schema({user:id(false),email:{type:String,required:true},hash:{type:String,required:true,unique:true},expiresAt:{type:Date,required:true}},opts);
+verification.index({user:1},{unique:true}); verification.index({expiresAt:1},{expireAfterSeconds:0});
+const session=new Schema({user:id(),sid:{type:String,required:true,unique:true},version:{type:Number,required:true},expiresAt:{type:Date,required:true},device:{type:String,maxlength:250}},opts);
+session.index({expiresAt:1},{expireAfterSeconds:0});
+const outbox=new Schema({user:id(),email:{type:String,required:true},subject:{type:String,required:true},text:{type:String,required:true},state:{type:String,enum:['PENDING','SENT','SKIPPED','FAILED'],default:'PENDING'},attempts:{type:Number,default:0},nextAttempt:{type:Date,default:Date.now},sentAt:Date},opts);
+outbox.index({state:1,nextAttempt:1});
+export const Favorite=model('enterprise_favorite',favorite), NotificationRead=model('enterprise_notification_read',read), ReturnRequest=model('enterprise_return',ret), AuditEvent=model('enterprise_audit',audit), Verification=model('enterprise_verification',verification), ActiveSession=model('enterprise_session',session), MailOutbox=model('enterprise_mail',outbox);

@@ -1,0 +1,27 @@
+meta {
+  name: Cambiar Estado - Confirmar
+  type: http
+  seq: 10
+}
+
+patch {
+  url: {{baseUrl}}/api/orders/{{orderId}}/status
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenEmpleado}}
+}
+
+body:json {
+  {
+    "status": "CONFIRMADO",
+    "note": "Pago verificado"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

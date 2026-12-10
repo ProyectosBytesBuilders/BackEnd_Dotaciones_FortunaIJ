@@ -1,0 +1,20 @@
+meta {
+  name: Mis Pedidos
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/api/orders/my
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenCliente}}
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -1,0 +1,30 @@
+meta {
+  name: 03 Cambiar cantidad
+  type: http
+  seq: 3
+}
+
+patch {
+  url: {{baseUrl}}/api/cart/items/{{productId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenCliente}}
+}
+
+body:json {
+  {
+    "quantity": 3
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

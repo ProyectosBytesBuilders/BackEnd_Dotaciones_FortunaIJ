@@ -5,20 +5,29 @@ meta {
 }
 
 post {
-  url: http://localhost:3000/api/auth/login
+  url: {{baseUrl}}/api/auth/login
   body: json
-  auth: inherit
+  auth: none
 }
 
 body:json {
   {
-    "email": "samuel@correo.co",
-    "password": "Uno23#56789"
+    "email": "{{clienteEmail}}",
+    "password": "{{clientePassword}}"
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  if (res.status === 200 || res.status === 201) {
+    bru.setEnvVar("tokenCliente", res.body.token);
   }
 }
 
 settings {
   encodeUrl: true
   timeout: 0
-  forwardAuthorizationHeader: false
 }

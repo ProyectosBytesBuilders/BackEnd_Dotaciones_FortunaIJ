@@ -1,0 +1,28 @@
+meta {
+  name: 04 Stock bajo
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/products?lowStock=true
+  body: none
+  auth: bearer
+}
+
+params:query {
+  lowStock: true
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

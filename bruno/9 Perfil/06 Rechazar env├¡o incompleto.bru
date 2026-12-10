@@ -1,0 +1,27 @@
+meta {
+  name: 06 Rechazar envío incompleto
+  type: http
+  seq: 6
+}
+
+patch {
+  url: {{baseUrl}}/api/auth/profile-settings
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenCliente}}
+}
+
+body:json {
+{
+  "preferredShipping": {
+    "city": "Bogotá"
+  }
+}
+}
+
+assert {
+  res.status: eq 400
+}

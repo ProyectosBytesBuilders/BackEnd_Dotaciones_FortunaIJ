@@ -1,0 +1,34 @@
+meta {
+  name: 02 Login Gerente
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+      "email": "{{gerenteEmail}}",
+      "password": "{{gerentePassword}}"
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  if (res.status === 200 || res.status === 201) {
+    bru.setEnvVar("tokenGerente", res.body.token);
+    bru.setEnvVar("gerenteId", res.body.data._id);
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

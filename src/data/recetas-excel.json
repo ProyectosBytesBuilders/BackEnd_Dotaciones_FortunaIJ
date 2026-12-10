@@ -1,0 +1,1044 @@
+{
+  "source": "Materiales_y_Tiempos_UnificadosV2(2).xlsm",
+  "products": [
+    {
+      "id": 1,
+      "code": "PT-EX-001",
+      "name": "Camisa Empresarial",
+      "description": "Camisa manga larga empresarial",
+      "size": "M",
+      "color": "Azul",
+      "salePrice": 85000,
+      "stock": 20,
+      "sourceMaterialId": 1,
+      "category": "CAMISAS",
+      "sourceRow": 7,
+      "recipes": {
+        "S": [
+          {
+            "sourceKey": "tela_oxford_metros",
+            "quantity": 1.2
+          },
+          {
+            "sourceKey": "hilo_unidades",
+            "quantity": 1.0
+          },
+          {
+            "sourceKey": "botones_unidades",
+            "quantity": 8.0
+          }
+        ],
+        "M": [
+          {
+            "sourceKey": "tela_oxford_metros",
+            "quantity": 1.4
+          },
+          {
+            "sourceKey": "hilo_unidades",
+            "quantity": 1.0
+          },
+          {
+            "sourceKey": "botones_unidades",
+            "quantity": 8.0
+          }
+        ],
+        "L": [
+          {
+            "sourceKey": "tela_oxford_metros",
+            "quantity": 1.6
+          },
+          {
+            "sourceKey": "hilo_unidades",
+            "quantity": 2.0
+          },
+          {
+            "sourceKey": "botones_unidades",
+            "quantity": 8.0
+          }
+        ],
+        "XL": [
+          {
+            "sourceKey": "tela_oxford_metros",
+            "quantity": 1.8
+          },
+          {
+            "sourceKey": "hilo_unidades",
+            "quantity": 2.0
+          },
+          {
+            "sourceKey": "botones_unidades",
+            "quantity": 9.0
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "code": "PT-EX-002",
+      "name": "Pantalón Industrial",
+      "description": "Pantalón resistente industrial",
+      "size": "L",
+      "color": "Negro",
+      "salePrice": 120000,
+      "stock": 15,
+      "sourceMaterialId": 2,
+      "category": "OTROS",
+      "sourceRow": 8,
+      "recipes": {
+        "30": [
+          {
+            "sourceKey": "dril_metros",
+            "quantity": 1.3
+          },
+          {
+            "sourceKey": "hilo_unidades",
+            "quantity": 1.0
+          },
+          {
+            "sourceKey": "cremallera_unidades",
+            "quantity": 1.0
+          },
+          {
+            "sourceKey": "botones_unidades",
+            "quantity": 1.0
+          }
+        ],
+        "32": [
+          {
+            "sourceKey": "dril_metros",
+            "quantity": 1.5
+          },
+          {
+            "sourceKey": "hilo_unidades",
+            "quantity": 1.0
+          },
+          {
+            "sourceKey": "cremallera_unidades",
+            "quantity": 1.0
+          },
+          {
+            "sourceKey": "botones_unidades",
+            "quantity": 1.0
+          }
+        ],
+        "34": [
+          {
+            "sourceKey": "dril_metros",
+            "quantity": 1.7
+          },
+          {
+            "sourceKey": "hilo_unidades",
+            "quantity": 2.0
+          },
+          {
+            "sourceKey": "cremallera_unidades",
+            "quantity": 1.0
+          },
+          {
+            "sourceKey": "botones_unidades",
+            "quantity": 1.0
+          }
+        ],
+        "36": [
+          {
+            "sourceKey": "dril_metros",
+            "quantity": 1.9
+          },
+          {
+            "sourceKey": "hilo_unidades",
+            "quantity": 2.0
+          },
+          {
+            "sourceKey": "cremallera_unidades",
+            "quantity": 1.0
+          },
+          {
+            "sourceKey": "botones_unidades",
+            "quantity": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "code": "PT-EX-003",
+      "name": "Chaqueta Reflectiva",
+      "description": "Chaqueta de seguridad reflectiva",
+      "size": "XL",
+      "color": "Verde",
+      "salePrice": 180000,
+      "stock": 10,
+      "sourceMaterialId": 3,
+      "category": "CHAQUETAS",
+      "sourceRow": 9,
+      "recipes": {
+        "M": [
+          {
+            "sourceKey": "tela_reflectiva_metros",
+            "quantity": 1.8
+          },
+          {
+            "sourceKey": "cinta_reflectiva_metros",
+            "quantity": 2.0
+          },
+          {
+            "sourceKey": "cremallera_unidades",
+            "quantity": 1.0
+          }
+        ],
+        "L": [
+          {
+            "sourceKey": "tela_reflectiva_metros",
+            "quantity": 2.0
+          },
+          {
+            "sourceKey": "cinta_reflectiva_metros",
+            "quantity": 2.2
+          },
+          {
+            "sourceKey": "cremallera_unidades",
+            "quantity": 1.0
+          }
+        ],
+        "XL": [
+          {
+            "sourceKey": "tela_reflectiva_metros",
+            "quantity": 2.3
+          },
+          {
+            "sourceKey": "cinta_reflectiva_metros",
+            "quantity": 2.5
+          },
+          {
+            "sourceKey": "cremallera_unidades",
+            "quantity": 1.0
+          }
+        ],
+        "XXL": [
+          {
+            "sourceKey": "tela_reflectiva_metros",
+            "quantity": 2.5
+          },
+          {
+            "sourceKey": "cinta_reflectiva_metros",
+            "quantity": 2.8
+          },
+          {
+            "sourceKey": "cremallera_unidades",
+            "quantity": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "code": "PT-EX-004",
+      "name": "Overol Industrial",
+      "description": "Overol completo de trabajo",
+      "size": "L",
+      "color": "Azul Oscuro",
+      "salePrice": 210000,
+      "stock": 12,
+      "sourceMaterialId": 4,
+      "category": "OVEROLES",
+      "sourceRow": 10,
+      "recipes": {
+        "M": [
+          {
+            "sourceKey": "dril_industrial_metros",
+            "quantity": 2.5
+          },
+          {
+            "sourceKey": "cremallera_unidades",
+            "quantity": 1.0
+          },
+          {
+            "sourceKey": "hilo_unidades",
+            "quantity": 2.0
+          }
+        ],
+        "L": [
+          {
+            "sourceKey": "dril_industrial_metros",
+            "quantity": 2.8
+          },
+          {
+            "sourceKey": "cremallera_unidades",
+            "quantity": 1.0
+          },
+          {
+            "sourceKey": "hilo_unidades",
+            "quantity": 2.0
+          }
+        ],
+        "XL": [
+          {
+            "sourceKey": "dril_industrial_metros",
+            "quantity": 3.0
+          },
+          {
+            "sourceKey": "cremallera_unidades",
+            "quantity": 1.0
+          },
+          {
+            "sourceKey": "hilo_unidades",
+            "quantity": 3.0
+          }
+        ],
+        "XXL": [
+          {
+            "sourceKey": "dril_industrial_metros",
+            "quantity": 3.3
+          },
+          {
+            "sourceKey": "cremallera_unidades",
+            "quantity": 1.0
+          },
+          {
+            "sourceKey": "hilo_unidades",
+            "quantity": 3.0
+          }
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "code": "PT-EX-005",
+      "name": "Bata Médica",
+      "description": "Bata blanca para laboratorio",
+      "size": "M",
+      "color": "Blanco",
+      "salePrice": 95000,
+      "stock": 18,
+      "sourceMaterialId": 5,
+      "category": "OTROS",
+      "sourceRow": 11,
+      "recipes": {
+        "S": [
+          {
+            "sourceKey": "tela_antifluido_metros",
+            "quantity": 1.5
+          },
+          {
+            "sourceKey": "hilo_unidades",
+            "quantity": 1.0
+          },
+          {
+            "sourceKey": "botones_unidades",
+            "quantity": 6.0
+          }
+        ],
+        "M": [
+          {
+            "sourceKey": "tela_antifluido_metros",
+            "quantity": 1.7
+          },
+          {
+            "sourceKey": "hilo_unidades",
+            "quantity": 1.0
+          },
+          {
+            "sourceKey": "botones_unidades",
+            "quantity": 6.0
+          }
+        ],
+        "L": [
+          {
+            "sourceKey": "tela_antifluido_metros",
+            "quantity": 1.9
+          },
+          {
+            "sourceKey": "hilo_unidades",
+            "quantity": 2.0
+          },
+          {
+            "sourceKey": "botones_unidades",
+            "quantity": 7.0
+          }
+        ],
+        "XL": [
+          {
+            "sourceKey": "tela_antifluido_metros",
+            "quantity": 2.1
+          },
+          {
+            "sourceKey": "hilo_unidades",
+            "quantity": 2.0
+          },
+          {
+            "sourceKey": "botones_unidades",
+            "quantity": 7.0
+          }
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "code": "PT-EX-006",
+      "name": "Chaleco de Seguridad",
+      "description": "Chaleco reflectivo industrial",
+      "size": "ÚNICA",
+      "color": "Naranja",
+      "salePrice": 45000,
+      "stock": 30,
+      "sourceMaterialId": 3,
+      "category": "OTROS",
+      "sourceRow": 12,
+      "recipes": {
+        "S": [
+          {
+            "sourceKey": "tela_reflectiva_metros",
+            "quantity": 0.8
+          },
+          {
+            "sourceKey": "cinta_reflectiva_metros",
+            "quantity": 1.2
+          },
+          {
+            "sourceKey": "velcro_metros",
+            "quantity": 0.3
+          }
+        ],
+        "M": [
+          {
+            "sourceKey": "tela_reflectiva_metros",
+            "quantity": 1.0
+          },
+          {
+            "sourceKey": "cinta_reflectiva_metros",
+            "quantity": 1.5
+          },
+          {
+            "sourceKey": "velcro_metros",
+            "quantity": 0.4
+          }
+        ],
+        "L": [
+          {
+            "sourceKey": "tela_reflectiva_metros",
+            "quantity": 1.2
+          },
+          {
+            "sourceKey": "cinta_reflectiva_metros",
+            "quantity": 1.8
+          },
+          {
+            "sourceKey": "velcro_metros",
+            "quantity": 0.5
+          }
+        ],
+        "XL": [
+          {
+            "sourceKey": "tela_reflectiva_metros",
+            "quantity": 1.4
+          },
+          {
+            "sourceKey": "cinta_reflectiva_metros",
+            "quantity": 2.0
+          },
+          {
+            "sourceKey": "velcro_metros",
+            "quantity": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "code": "PT-EX-007",
+      "name": "Camiseta Polo",
+      "description": "Camiseta tipo polo empresarial",
+      "size": "S",
+      "color": "Gris",
+      "salePrice": 65000,
+      "stock": 25,
+      "sourceMaterialId": 1,
+      "category": "CAMISAS",
+      "sourceRow": 13,
+      "recipes": {
+        "S": [
+          {
+            "sourceKey": "algodon_premium_metros",
+            "quantity": 1.1
+          },
+          {
+            "sourceKey": "hilo_unidades",
+            "quantity": 1.0
+          },
+          {
+            "sourceKey": "botones_unidades",
+            "quantity": 3.0
+          }
+        ],
+        "M": [
+          {
+            "sourceKey": "algodon_premium_metros",
+            "quantity": 1.3
+          },
+          {
+            "sourceKey": "hilo_unidades",
+            "quantity": 1.0
+          },
+          {
+            "sourceKey": "botones_unidades",
+            "quantity": 3.0
+          }
+        ],
+        "L": [
+          {
+            "sourceKey": "algodon_premium_metros",
+            "quantity": 1.5
+          },
+          {
+            "sourceKey": "hilo_unidades",
+            "quantity": 2.0
+          },
+          {
+            "sourceKey": "botones_unidades",
+            "quantity": 3.0
+          }
+        ],
+        "XL": [
+          {
+            "sourceKey": "algodon_premium_metros",
+            "quantity": 1.7
+          },
+          {
+            "sourceKey": "hilo_unidades",
+            "quantity": 2.0
+          },
+          {
+            "sourceKey": "botones_unidades",
+            "quantity": 3.0
+          }
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "code": "PT-EX-008",
+      "name": "Gorro Industrial",
+      "description": "Gorro protector industrial",
+      "size": "ÚNICA",
+      "color": "Blanco",
+      "salePrice": 25000,
+      "stock": 40,
+      "sourceMaterialId": 6,
+      "category": "OTROS",
+      "sourceRow": 14,
+      "recipes": {
+        "ÚNICA": [
+          {
+            "sourceKey": "poliester_metros",
+            "quantity": 0.3
+          },
+          {
+            "sourceKey": "hilo_unidades",
+            "quantity": 1.0
+          },
+          {
+            "sourceKey": "elastico_metros",
+            "quantity": 0.2
+          }
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "code": "PT-EX-009",
+      "name": "Delantal Impermeable",
+      "description": "Delantal de protección",
+      "size": "M",
+      "color": "Verde",
+      "salePrice": 55000,
+      "stock": 16,
+      "sourceMaterialId": 7,
+      "category": "OTROS",
+      "sourceRow": 15,
+      "recipes": {
+        "S": [
+          {
+            "sourceKey": "lona_industrial_metros",
+            "quantity": 1.0
+          },
+          {
+            "sourceKey": "hilo_unidades",
+            "quantity": 1.0
+          },
+          {
+            "sourceKey": "velcro_metros",
+            "quantity": 0.2
+          }
+        ],
+        "M": [
+          {
+            "sourceKey": "lona_industrial_metros",
+            "quantity": 1.2
+          },
+          {
+            "sourceKey": "hilo_unidades",
+            "quantity": 1.0
+          },
+          {
+            "sourceKey": "velcro_metros",
+            "quantity": 0.3
+          }
+        ],
+        "L": [
+          {
+            "sourceKey": "lona_industrial_metros",
+            "quantity": 1.4
+          },
+          {
+            "sourceKey": "hilo_unidades",
+            "quantity": 2.0
+          },
+          {
+            "sourceKey": "velcro_metros",
+            "quantity": 0.4
+          }
+        ],
+        "XL": [
+          {
+            "sourceKey": "lona_industrial_metros",
+            "quantity": 1.6
+          },
+          {
+            "sourceKey": "hilo_unidades",
+            "quantity": 2.0
+          },
+          {
+            "sourceKey": "velcro_metros",
+            "quantity": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "code": "PT-EX-010",
+      "name": "Uniforme Escolar",
+      "description": "Uniforme completo escolar",
+      "size": "M",
+      "color": "Vinotinto",
+      "salePrice": 150000,
+      "stock": 22,
+      "sourceMaterialId": 2,
+      "category": "OTROS",
+      "sourceRow": 16,
+      "recipes": {
+        "10": [
+          {
+            "sourceKey": "tela_gabardina_metros",
+            "quantity": 1.8
+          },
+          {
+            "sourceKey": "hilo_unidades",
+            "quantity": 1.0
+          },
+          {
+            "sourceKey": "botones_unidades",
+            "quantity": 6.0
+          }
+        ],
+        "12": [
+          {
+            "sourceKey": "tela_gabardina_metros",
+            "quantity": 2.0
+          },
+          {
+            "sourceKey": "hilo_unidades",
+            "quantity": 1.0
+          },
+          {
+            "sourceKey": "botones_unidades",
+            "quantity": 6.0
+          }
+        ],
+        "14": [
+          {
+            "sourceKey": "tela_gabardina_metros",
+            "quantity": 2.2
+          },
+          {
+            "sourceKey": "hilo_unidades",
+            "quantity": 2.0
+          },
+          {
+            "sourceKey": "botones_unidades",
+            "quantity": 7.0
+          }
+        ],
+        "16": [
+          {
+            "sourceKey": "tela_gabardina_metros",
+            "quantity": 2.5
+          },
+          {
+            "sourceKey": "hilo_unidades",
+            "quantity": 2.0
+          },
+          {
+            "sourceKey": "botones_unidades",
+            "quantity": 7.0
+          }
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "code": "PT-EX-011",
+      "name": "Jean Empresarial",
+      "description": "Jean para dotación laboral",
+      "size": "32",
+      "color": "Azul",
+      "salePrice": 130000,
+      "stock": 14,
+      "sourceMaterialId": 8,
+      "category": "JEANS",
+      "sourceRow": 17,
+      "recipes": {
+        "30": [
+          {
+            "sourceKey": "denim_azul_metros",
+            "quantity": 1.4
+          },
+          {
+            "sourceKey": "hilo_unidades",
+            "quantity": 1.0
+          },
+          {
+            "sourceKey": "cremallera_unidades",
+            "quantity": 1.0
+          }
+        ],
+        "32": [
+          {
+            "sourceKey": "denim_azul_metros",
+            "quantity": 1.6
+          },
+          {
+            "sourceKey": "hilo_unidades",
+            "quantity": 1.0
+          },
+          {
+            "sourceKey": "cremallera_unidades",
+            "quantity": 1.0
+          }
+        ],
+        "34": [
+          {
+            "sourceKey": "denim_azul_metros",
+            "quantity": 1.8
+          },
+          {
+            "sourceKey": "hilo_unidades",
+            "quantity": 2.0
+          },
+          {
+            "sourceKey": "cremallera_unidades",
+            "quantity": 1.0
+          }
+        ],
+        "36": [
+          {
+            "sourceKey": "denim_azul_metros",
+            "quantity": 2.0
+          },
+          {
+            "sourceKey": "hilo_unidades",
+            "quantity": 2.0
+          },
+          {
+            "sourceKey": "cremallera_unidades",
+            "quantity": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "code": "PT-EX-012",
+      "name": "Sudadera Deportiva",
+      "description": "Sudadera institucional",
+      "size": "L",
+      "color": "Negro",
+      "salePrice": 145000,
+      "stock": 19,
+      "sourceMaterialId": 9,
+      "category": "OTROS",
+      "sourceRow": 18,
+      "recipes": {
+        "S": [
+          {
+            "sourceKey": "licra_deportiva_metros",
+            "quantity": 1.6
+          },
+          {
+            "sourceKey": "elastico_metros",
+            "quantity": 0.8
+          },
+          {
+            "sourceKey": "hilo_unidades",
+            "quantity": 1.0
+          }
+        ],
+        "M": [
+          {
+            "sourceKey": "licra_deportiva_metros",
+            "quantity": 1.8
+          },
+          {
+            "sourceKey": "elastico_metros",
+            "quantity": 1.0
+          },
+          {
+            "sourceKey": "hilo_unidades",
+            "quantity": 1.0
+          }
+        ],
+        "L": [
+          {
+            "sourceKey": "licra_deportiva_metros",
+            "quantity": 2.0
+          },
+          {
+            "sourceKey": "elastico_metros",
+            "quantity": 1.2
+          },
+          {
+            "sourceKey": "hilo_unidades",
+            "quantity": 2.0
+          }
+        ],
+        "XL": [
+          {
+            "sourceKey": "licra_deportiva_metros",
+            "quantity": 2.2
+          },
+          {
+            "sourceKey": "elastico_metros",
+            "quantity": 1.4
+          },
+          {
+            "sourceKey": "hilo_unidades",
+            "quantity": 2.0
+          }
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "code": "PT-EX-013",
+      "name": "Camisa Antifluido",
+      "description": "Camisa de protección antifluido",
+      "size": "M",
+      "color": "Celeste",
+      "salePrice": 99000,
+      "stock": 17,
+      "sourceMaterialId": 5,
+      "category": "CAMISAS",
+      "sourceRow": 19,
+      "recipes": {
+        "S": [
+          {
+            "sourceKey": "tela_antifluido_metros",
+            "quantity": 1.3
+          },
+          {
+            "sourceKey": "hilo_unidades",
+            "quantity": 1.0
+          },
+          {
+            "sourceKey": "botones_unidades",
+            "quantity": 7.0
+          }
+        ],
+        "M": [
+          {
+            "sourceKey": "tela_antifluido_metros",
+            "quantity": 1.5
+          },
+          {
+            "sourceKey": "hilo_unidades",
+            "quantity": 1.0
+          },
+          {
+            "sourceKey": "botones_unidades",
+            "quantity": 7.0
+          }
+        ],
+        "L": [
+          {
+            "sourceKey": "tela_antifluido_metros",
+            "quantity": 1.7
+          },
+          {
+            "sourceKey": "hilo_unidades",
+            "quantity": 2.0
+          },
+          {
+            "sourceKey": "botones_unidades",
+            "quantity": 8.0
+          }
+        ],
+        "XL": [
+          {
+            "sourceKey": "tela_antifluido_metros",
+            "quantity": 1.9
+          },
+          {
+            "sourceKey": "hilo_unidades",
+            "quantity": 2.0
+          },
+          {
+            "sourceKey": "botones_unidades",
+            "quantity": 8.0
+          }
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "code": "PT-EX-014",
+      "name": "Pijama Quirúrgica",
+      "description": "Uniforme médico quirúrgico",
+      "size": "L",
+      "color": "Verde",
+      "salePrice": 125000,
+      "stock": 13,
+      "sourceMaterialId": 5,
+      "category": "OTROS",
+      "sourceRow": 20,
+      "recipes": {
+        "S": [
+          {
+            "sourceKey": "tela_antifluido_metros",
+            "quantity": 1.7
+          },
+          {
+            "sourceKey": "hilo_unidades",
+            "quantity": 1.0
+          },
+          {
+            "sourceKey": "elastico_metros",
+            "quantity": 0.5
+          }
+        ],
+        "M": [
+          {
+            "sourceKey": "tela_antifluido_metros",
+            "quantity": 1.9
+          },
+          {
+            "sourceKey": "hilo_unidades",
+            "quantity": 1.0
+          },
+          {
+            "sourceKey": "elastico_metros",
+            "quantity": 0.6
+          }
+        ],
+        "L": [
+          {
+            "sourceKey": "tela_antifluido_metros",
+            "quantity": 2.1
+          },
+          {
+            "sourceKey": "hilo_unidades",
+            "quantity": 2.0
+          },
+          {
+            "sourceKey": "elastico_metros",
+            "quantity": 0.7
+          }
+        ],
+        "XL": [
+          {
+            "sourceKey": "tela_antifluido_metros",
+            "quantity": 2.3
+          },
+          {
+            "sourceKey": "hilo_unidades",
+            "quantity": 2.0
+          },
+          {
+            "sourceKey": "elastico_metros",
+            "quantity": 0.8
+          }
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "code": "PT-EX-015",
+      "name": "Botas Industriales",
+      "description": "Botas de seguridad",
+      "size": "40",
+      "color": "Negro",
+      "salePrice": 220000,
+      "stock": 11,
+      "sourceMaterialId": 10,
+      "category": "BOTAS",
+      "sourceRow": 21,
+      "recipes": {
+        "38": [
+          {
+            "sourceKey": "cuero_industrial_metros",
+            "quantity": 1.2
+          },
+          {
+            "sourceKey": "goma_antideslizante_unidades",
+            "quantity": 1.0
+          },
+          {
+            "sourceKey": "cordones_unidades",
+            "quantity": 2.0
+          }
+        ],
+        "39": [
+          {
+            "sourceKey": "cuero_industrial_metros",
+            "quantity": 1.3
+          },
+          {
+            "sourceKey": "goma_antideslizante_unidades",
+            "quantity": 1.0
+          },
+          {
+            "sourceKey": "cordones_unidades",
+            "quantity": 2.0
+          }
+        ],
+        "40": [
+          {
+            "sourceKey": "cuero_industrial_metros",
+            "quantity": 1.4
+          },
+          {
+            "sourceKey": "goma_antideslizante_unidades",
+            "quantity": 1.0
+          },
+          {
+            "sourceKey": "cordones_unidades",
+            "quantity": 2.0
+          }
+        ],
+        "41": [
+          {
+            "sourceKey": "cuero_industrial_metros",
+            "quantity": 1.5
+          },
+          {
+            "sourceKey": "goma_antideslizante_unidades",
+            "quantity": 1.0
+          },
+          {
+            "sourceKey": "cordones_unidades",
+            "quantity": 2.0
+          }
+        ]
+      }
+    }
+  ]
+}

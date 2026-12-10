@@ -1,0 +1,51 @@
+meta {
+  name: 01 Crear producto
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/products
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+body:json {
+  {
+    "code": "BRU-001",
+    "name": "Camisa de prueba Bruno",
+    "description": "Producto creado desde Bruno",
+    "category": "CAMISAS",
+    "material": "Dril",
+    "color": "Azul",
+    "size": "M",
+    "unit": "UNIDAD",
+    "stock": 20,
+    "minStock": 5,
+    "unitPrice": 60000,
+    "kind": "TERMINADO",
+    "salePrice": 85000,
+    "image": "/assets/img/uniforme-industrial.png",
+    "location": "Bodega Principal",
+    "supplier": "{{supplierId}}"
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+script:post-response {
+  if (res.status === 200 || res.status === 201) {
+    bru.setEnvVar("productId", (res.body.data._id || res.body.data.product?._id));
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

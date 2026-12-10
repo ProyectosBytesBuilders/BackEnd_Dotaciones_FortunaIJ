@@ -1,0 +1,19 @@
+meta {
+  name: 09 Mis PQRS
+  type: http
+  seq: 90
+}
+
+get {
+  url: {{baseUrl}}/api/pqrs/my
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenCliente}}
+}
+
+assert {
+  res.status: eq 200
+}

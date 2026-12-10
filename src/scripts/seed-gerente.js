@@ -4,19 +4,25 @@ import mongoose from 'mongoose';
 
 import conexion from '../config/mongo.config.js';
 import { generatePassword } from '../helpers/bcrypt.helpers.js';
-import { passwordRegex, PASSWORD_MESSAGE } from '../helpers/validators.helpers.js';
+import { isValidPassword, PASSWORD_MESSAGE } from '../helpers/validators.helpers.js';
 import { dbCreateUser, dbGetUserByEmail } from '../services/users.services.js';
 import { ROLES } from '../constants/roles.js';
 
-const { SEED_GERENTE_NAME: name, SEED_GERENTE_EMAIL: email, SEED_GERENTE_PASSWORD: password } = process.env;
+const {
+    SEED_GERENTE_NAME: name,
+    SEED_GERENTE_EMAIL: email,
+    SEED_GERENTE_PASSWORD: password,
+    SEED_GERENTE_DOCUMENT_TYPE: documentType,
+    SEED_GERENTE_DOCUMENT_NUMBER: documentNumber
+} = process.env;
 
 const run = async () => {
-    if ( ! name || ! email || ! password ) {
-        console.error( 'Define SEED_GERENTE_NAME, SEED_GERENTE_EMAIL y SEED_GERENTE_PASSWORD en el .env' );
+    if ( ! name || ! email || ! password || ! documentType || ! documentNumber ) {
+        console.error( 'Define SEED_GERENTE_NAME, SEED_GERENTE_EMAIL, SEED_GERENTE_PASSWORD, SEED_GERENTE_DOCUMENT_TYPE y SEED_GERENTE_DOCUMENT_NUMBER en el .env' );
         process.exit( 1 );
     }
 
-    if ( ! passwordRegex.test( password ) ) {
+    if ( ! isValidPassword( password ) ) {
         console.error( PASSWORD_MESSAGE );
         process.exit( 1 );
     }
@@ -31,6 +37,8 @@ const run = async () => {
     else {
         await dbCreateUser({
             name,
+            documentType,
+            documentNumber,
             email,
             password: await generatePassword( password ),
             role: ROLES.GERENTE_GENERAL

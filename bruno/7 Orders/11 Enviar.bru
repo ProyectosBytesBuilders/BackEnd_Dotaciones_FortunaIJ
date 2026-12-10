@@ -1,0 +1,32 @@
+meta {
+  name: 11 Enviar
+  type: http
+  seq: 13
+}
+
+patch {
+  url: {{baseUrl}}/api/orders/{{orderId}}/status
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenEmpleado}}
+}
+
+body:json {
+  {
+    "status": "ENVIADO",
+    "carrier": "Servientrega",
+    "trackingNumber": "1234567890"
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

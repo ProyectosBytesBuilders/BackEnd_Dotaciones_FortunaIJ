@@ -1,0 +1,24 @@
+meta {
+  name: 01 Resumen
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/inventory/summary
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

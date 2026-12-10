@@ -1,0 +1,32 @@
+meta {
+  name: 08 Editar personalizacion
+  type: http
+  seq: 8
+}
+
+patch {
+  url: {{baseUrl}}/api/cart/items/{{productId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenCliente}}
+}
+
+body:json {
+  {
+    "quantity": 2,
+    "customization": {
+      "embroidery": "LOGO",
+      "embroideryDetail": "Referencia de logo A",
+      "embroideryLocation": "Manga",
+      "sampleReference": "Muestra B",
+      "toneNote": ""
+    }
+  }
+}
+
+assert {
+  res.status: eq 200
+}

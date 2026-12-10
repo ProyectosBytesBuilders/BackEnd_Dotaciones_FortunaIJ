@@ -1,0 +1,34 @@
+meta {
+  name: 01 Crear PQRS anonima
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/pqrs
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "tipo": "peticion",
+    "descripcion": "Solicito información sobre el estado de mi pedido de dotaciones.",
+    "anonimo": true
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+script:post-response {
+  if (res.status === 200 || res.status === 201) {
+    bru.setEnvVar("pqrsId", res.body.data._id);
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -1,0 +1,31 @@
+meta {
+  name: 06 Actualizar producto
+  type: http
+  seq: 6
+}
+
+put {
+  url: {{baseUrl}}/api/products/{{productId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+body:json {
+  {
+    "name": "Camisa de prueba Bruno (editada)",
+    "unitPrice": 62000
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

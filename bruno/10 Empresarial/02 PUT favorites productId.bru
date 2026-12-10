@@ -1,0 +1,28 @@
+meta {
+  name: 02 PUT favorites productId
+  type: http
+  seq: 2
+}
+
+put {
+  url: {{baseUrl}}/api/enterprise/favorites/{{productId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenCliente}}
+}
+
+body:json {
+{}
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -1,0 +1,31 @@
+meta {
+  name: 04 Actualizar proveedor
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/api/suppliers/{{supplierId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+body:json {
+  {
+    "phone": "3105559999",
+    "notes": "Contacto actualizado"
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

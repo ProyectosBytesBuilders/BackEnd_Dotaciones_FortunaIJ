@@ -1,0 +1,24 @@
+meta {
+  name: 13 Eliminar permanentemente
+  type: http
+  seq: 13
+}
+
+delete {
+  url: {{baseUrl}}/api/users/{{tempUserId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenGerente}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

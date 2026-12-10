@@ -1,0 +1,24 @@
+meta {
+  name: 01 GET favorites
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/enterprise/favorites
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenCliente}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

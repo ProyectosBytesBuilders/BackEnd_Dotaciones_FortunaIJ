@@ -1,0 +1,28 @@
+meta {
+  name: 05 Filtro status invalido
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/users?status=otro
+  body: none
+  auth: bearer
+}
+
+params:query {
+  status: otro
+}
+
+auth:bearer {
+  token: {{tokenGerente}}
+}
+
+assert {
+  res.status: eq 400
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

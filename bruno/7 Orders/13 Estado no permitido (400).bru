@@ -1,0 +1,34 @@
+meta {
+  name: 13 Estado no permitido (400)
+  type: http
+  seq: 16
+}
+
+patch {
+  url: {{baseUrl}}/api/orders/{{orderId}}/status
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenEmpleado}}
+}
+
+body:json {
+  {
+    "status": "CONFIRMADO"
+  }
+}
+
+assert {
+  res.status: eq 400
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  Desde ENTREGADO no se admiten más cambios.
+}

@@ -1,0 +1,27 @@
+meta {
+  name: Agregar al Carrito
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/cart/items
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenCliente}}
+}
+
+body:json {
+  {
+    "productId": "{{productId}}",
+    "quantity": 2
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

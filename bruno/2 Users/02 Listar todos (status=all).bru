@@ -1,0 +1,28 @@
+meta {
+  name: 02 Listar todos (status=all)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/users?status=all
+  body: none
+  auth: bearer
+}
+
+params:query {
+  status: all
+}
+
+auth:bearer {
+  token: {{tokenGerente}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

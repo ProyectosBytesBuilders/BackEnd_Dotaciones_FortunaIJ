@@ -1,0 +1,30 @@
+meta {
+  name: 07 Cambiar stock minimo
+  type: http
+  seq: 7
+}
+
+patch {
+  url: {{baseUrl}}/api/products/{{productId}}/min-stock
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+body:json {
+  {
+    "minStock": 8
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

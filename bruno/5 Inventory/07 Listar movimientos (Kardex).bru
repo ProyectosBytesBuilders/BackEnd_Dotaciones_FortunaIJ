@@ -1,0 +1,33 @@
+meta {
+  name: 07 Listar movimientos (Kardex)
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/api/inventory/movements?page=1&limit=20
+  body: none
+  auth: bearer
+}
+
+params:query {
+  page: 1
+  limit: 20
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  Aquí aparecen también las SALIDAS por ventas y las ENTRADAS por cancelación de pedidos.
+}

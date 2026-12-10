@@ -1,0 +1,24 @@
+meta {
+  name: 07 Renovar Token invalido
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/api/auth/renew-token
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 401
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  Debe responder 401. Sin header Authorization.
+}

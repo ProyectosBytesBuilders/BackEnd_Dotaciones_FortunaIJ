@@ -1,0 +1,24 @@
+meta {
+  name: 08 Cliente no puede listar (403)
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/api/pqrs
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenCliente}}
+}
+
+assert {
+  res.status: eq 403
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

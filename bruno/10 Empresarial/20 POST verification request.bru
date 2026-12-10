@@ -1,0 +1,28 @@
+meta {
+  name: 20 POST verification request
+  type: http
+  seq: 20
+}
+
+post {
+  url: {{baseUrl}}/api/enterprise/verification/request
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenCliente}}
+}
+
+body:json {
+{}
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

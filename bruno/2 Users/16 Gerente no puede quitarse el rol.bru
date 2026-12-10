@@ -1,0 +1,30 @@
+meta {
+  name: 16 Gerente no puede quitarse el rol
+  type: http
+  seq: 16
+}
+
+put {
+  url: {{baseUrl}}/api/users/{{gerenteId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenGerente}}
+}
+
+body:json {
+  {
+    "role": "EMPLEADO"
+  }
+}
+
+assert {
+  res.status: eq 400
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

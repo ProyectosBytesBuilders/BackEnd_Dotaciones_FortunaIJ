@@ -1,0 +1,31 @@
+meta {
+  name: 09 Solicitar recuperacion
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/api/auth/forgot-password
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{recoveryEmail}}"
+  }
+}
+
+assert {
+  res.status: eq 202
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  Configura recoveryEmail con una cuenta de prueba que tenga un buzón real. No ejecutar reiteradamente: límite de 5 solicitudes por IP en 15 minutos y 60 segundos por cuenta.
+  El correo HTML incluye el nombre registrado, logo original incrustado (CID), botón y versión de texto. El enlace apunta a /restablecer-contrasena#token=… y vence en 15 minutos. HTTP 202 no garantiza entrega al buzón; verificar manualmente el mensaje recibido.
+}

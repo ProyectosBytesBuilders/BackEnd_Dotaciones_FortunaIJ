@@ -1,0 +1,770 @@
+{
+  "catalog": [
+    {
+      "id": 1,
+      "nombre": "Overol Industrial Azul",
+      "categoria": "Ropa Industrial",
+      "precio": 85000,
+      "imagen": "/assets/img/overol-industrial-azul-real.png",
+      "descripcion": "Overol industrial azul diseñado para brindar comodidad, resistencia y protección durante las actividades laborales.",
+      "material": "Drill 100% algodón de alta resistencia",
+      "caracteristicas": [
+        "Costuras reforzadas",
+        "Alta resistencia al desgaste",
+        "Diseño cómodo para trabajo prolongado",
+        "Disponible en diferentes tallas"
+      ],
+      "cuidados": [
+        "Lavar a máquina máximo a 40°C",
+        "No utilizar blanqueador",
+        "Planchar a temperatura media",
+        "No lavar en seco"
+      ],
+      "tallas": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "id": 2,
+      "nombre": "Chaleco Reflectivo Naranja",
+      "categoria": "Seguridad",
+      "precio": 45000,
+      "imagen": "/assets/img/chaleco-naranja.png",
+      "descripcion": "Chaleco reflectivo de alta visibilidad para mejorar la seguridad del trabajador en ambientes industriales y zonas de tránsito.",
+      "material": "Poliéster de alta visibilidad con bandas reflectivas",
+      "caracteristicas": [
+        "Alta visibilidad",
+        "Bandas reflectivas",
+        "Diseño liviano",
+        "Cierre frontal"
+      ],
+      "cuidados": [
+        "Lavar a máquina máximo a 40°C",
+        "No utilizar blanqueador",
+        "No planchar directamente sobre las bandas reflectivas",
+        "Secar al aire"
+      ],
+      "tallas": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "id": 3,
+      "nombre": "Botas Industriales Negras",
+      "categoria": "Calzado",
+      "precio": 120000,
+      "imagen": "/assets/img/botas-industriales-negras.png",
+      "descripcion": "Botas industriales negras diseñadas para brindar protección y estabilidad durante las jornadas laborales.",
+      "material": "Cuero sintético de alta resistencia con suela antideslizante",
+      "caracteristicas": [
+        "Suela antideslizante",
+        "Alta resistencia",
+        "Diseño ergonómico",
+        "Protección para ambientes industriales"
+      ],
+      "cuidados": [
+        "Limpiar con un paño húmedo",
+        "No sumergir completamente en agua",
+        "Secar a temperatura ambiente",
+        "No utilizar productos abrasivos"
+      ],
+      "tallas": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45"
+      ]
+    },
+    {
+      "id": 4,
+      "nombre": "Casco Industrial Amarillo",
+      "categoria": "Seguridad",
+      "precio": 35000,
+      "imagen": "/assets/img/casco-industrial-amarillo.png",
+      "descripcion": "Casco industrial amarillo diseñado para brindar protección de la cabeza durante actividades laborales.",
+      "material": "Polietileno de alta densidad",
+      "caracteristicas": [
+        "Alta resistencia al impacto",
+        "Diseño liviano",
+        "Sistema de ajuste interno",
+        "Alta visibilidad"
+      ],
+      "cuidados": [
+        "Limpiar con agua y jabón neutro",
+        "No utilizar productos químicos abrasivos",
+        "Guardar en un lugar seco",
+        "Revisar periódicamente su estado"
+      ],
+      "tallas": [
+        "Única"
+      ]
+    },
+    {
+      "id": 5,
+      "nombre": "Uniforme de Gastronomía",
+      "categoria": "Gastronomía",
+      "precio": 75000,
+      "imagen": "/assets/img/uniforme-gastronomia.png",
+      "descripcion": "Uniforme de gastronomía diseñado para ofrecer comodidad, presentación profesional y facilidad de movimiento.",
+      "material": "Poliéster y algodón de fácil mantenimiento",
+      "caracteristicas": [
+        "Diseño profesional",
+        "Fácil mantenimiento",
+        "Cómodo para jornadas prolongadas",
+        "Tela resistente"
+      ],
+      "cuidados": [
+        "Lavar a máquina máximo a 40°C",
+        "No utilizar blanqueador",
+        "Planchar a temperatura media",
+        "No lavar en seco"
+      ],
+      "tallas": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "id": 6,
+      "nombre": "Buzo Negro",
+      "categoria": "Dotación",
+      "precio": 65000,
+      "imagen": "/assets/img/buzo-negro.png",
+      "descripcion": "Buzo negro de uso corporativo, ideal para complementar diferentes tipos de dotación empresarial.",
+      "material": "Algodón y poliéster",
+      "caracteristicas": [
+        "Diseño corporativo",
+        "Cómodo y resistente",
+        "Fácil mantenimiento",
+        "Uso empresarial"
+      ],
+      "cuidados": [
+        "Lavar a máquina máximo a 40°C",
+        "No utilizar blanqueador",
+        "Planchar a temperatura media",
+        "No lavar en seco"
+      ],
+      "tallas": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "id": 7,
+      "nombre": "Uniforme de Sistemas",
+      "categoria": "Administrativo",
+      "precio": 80000,
+      "imagen": "/assets/img/uniforme-sistemas.png",
+      "descripcion": "Uniforme de sistemas con diseño corporativo pensado para ambientes administrativos y tecnológicos.",
+      "material": "Algodón y poliéster",
+      "caracteristicas": [
+        "Diseño corporativo",
+        "Tela cómoda",
+        "Fácil mantenimiento",
+        "Ideal para ambientes administrativos"
+      ],
+      "cuidados": [
+        "Lavar a máquina máximo a 40°C",
+        "No utilizar blanqueador",
+        "Planchar a temperatura media",
+        "No lavar en seco"
+      ],
+      "tallas": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "id": 8,
+      "nombre": "Gafas de Protección",
+      "categoria": "Seguridad",
+      "precio": 25000,
+      "imagen": "/assets/img/gafas-proteccion.png",
+      "descripcion": "Gafas de protección diseñadas para proteger los ojos durante actividades laborales que puedan generar partículas o residuos.",
+      "material": "Policarbonato resistente",
+      "caracteristicas": [
+        "Protección ocular",
+        "Diseño liviano",
+        "Lentes resistentes",
+        "Cómodas para uso prolongado"
+      ],
+      "cuidados": [
+        "Limpiar con paño suave",
+        "No utilizar productos abrasivos",
+        "Guardar en un estuche o lugar protegido",
+        "Evitar rayar los lentes"
+      ],
+      "tallas": [
+        "Única"
+      ]
+    }
+  ],
+  "inventory": [
+    {
+      "id": 1,
+      "nombre": "Uniforme Empresarial",
+      "categoria": "Uniformes",
+      "precio": 37000,
+      "stock": 15,
+      "imagen": "/assets/img/image.png",
+      "descripcion": "Uniforme administrativo institucional con acabados empresariales."
+    },
+    {
+      "id": 2,
+      "nombre": "Botas de Seguridad",
+      "categoria": "Calzado",
+      "precio": 14333,
+      "stock": 8,
+      "imagen": "/assets/img/botas-industriales-negras.png",
+      "descripcion": "Bota industrial con suela antideslizante y diseño de seguridad."
+    },
+    {
+      "id": 3,
+      "nombre": "Casco Industrial Amarillo",
+      "categoria": "Seguridad",
+      "precio": 28000,
+      "stock": 12,
+      "imagen": "/assets/img/casco-industrial-amarillo.png",
+      "descripcion": "Casco de protección para ambientes industriales."
+    },
+    {
+      "id": 4,
+      "nombre": "Chaleco Alta Visibilidad",
+      "categoria": "Seguridad",
+      "precio": 18000,
+      "stock": 8,
+      "imagen": "/assets/img/chaleco-naranja.png",
+      "descripcion": "Chaleco reflectivo para señalización y seguridad."
+    },
+    {
+      "id": 5,
+      "nombre": "Overol Industrial Azul",
+      "categoria": "Uniformes",
+      "precio": 85000,
+      "stock": 15,
+      "imagen": "/assets/img/overol-industrial-azul-real.png",
+      "descripcion": "Overol resistente para trabajo operativo y de planta."
+    },
+    {
+      "id": 6,
+      "nombre": "Parka Impermeable",
+      "categoria": "Ropa Industrial",
+      "precio": 95000,
+      "stock": 5,
+      "imagen": "/assets/img/parka-impermeable-amarilla.png",
+      "descripcion": "Chaqueta impermeable con protección para lluvia."
+    }
+  ],
+  "inventoryPage": [
+    {
+      "id": 1,
+      "nombre": "Uniforme Empresarial",
+      "categoria": "Uniformes",
+      "precio": 37000,
+      "stock": 15,
+      "imagen": "/assets/img/image.png"
+    },
+    {
+      "id": 2,
+      "nombre": "Botas de Seguridad",
+      "categoria": "Calzado",
+      "precio": 14333,
+      "stock": 8,
+      "imagen": "/assets/img/botas-industriales-negras.png"
+    },
+    {
+      "id": 3,
+      "nombre": "Casco Industrial Amarillo",
+      "categoria": "Seguridad",
+      "precio": 28000,
+      "stock": 12,
+      "imagen": "/assets/img/casco-industrial-amarillo.png"
+    },
+    {
+      "id": 4,
+      "nombre": "Chaleco Alta Visibilidad",
+      "categoria": "Seguridad",
+      "precio": 18000,
+      "stock": 8,
+      "imagen": "/assets/img/chaleco-naranja.png"
+    },
+    {
+      "id": 5,
+      "nombre": "Overol Industrial Azul",
+      "categoria": "Uniformes",
+      "precio": 85000,
+      "stock": 15,
+      "imagen": "/assets/img/overol-industrial-azul-real.png"
+    },
+    {
+      "id": 6,
+      "nombre": "Parka Impermeable",
+      "categoria": "Ropa Industrial",
+      "precio": 95000,
+      "stock": 5,
+      "imagen": "/assets/img/parka-impermeable-amarilla.png"
+    }
+  ],
+  "products": [
+    {
+      "code": "ORIG-CAT-01",
+      "name": "Overol Industrial Azul",
+      "category": "OVEROLES",
+      "description": "Overol industrial azul diseñado para brindar comodidad, resistencia y protección durante las actividades laborales.",
+      "material": "Drill 100% algodón de alta resistencia",
+      "color": "Azul",
+      "size": "N/A",
+      "unit": "UNIDAD",
+      "kind": "TERMINADO",
+      "salePrice": 85000,
+      "image": "/assets/img/overol-industrial-azul-real.png",
+      "stock": 15,
+      "minStock": 5,
+      "unitPrice": 0,
+      "legacyCatalog": {
+        "id": 1,
+        "nombre": "Overol Industrial Azul",
+        "categoria": "Ropa Industrial",
+        "precio": 85000,
+        "imagen": "/assets/img/overol-industrial-azul-real.png",
+        "descripcion": "Overol industrial azul diseñado para brindar comodidad, resistencia y protección durante las actividades laborales.",
+        "material": "Drill 100% algodón de alta resistencia",
+        "caracteristicas": [
+          "Costuras reforzadas",
+          "Alta resistencia al desgaste",
+          "Diseño cómodo para trabajo prolongado",
+          "Disponible en diferentes tallas"
+        ],
+        "cuidados": [
+          "Lavar a máquina máximo a 40°C",
+          "No utilizar blanqueador",
+          "Planchar a temperatura media",
+          "No lavar en seco"
+        ],
+        "tallas": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL"
+        ]
+      },
+      "legacyInventory": {
+        "id": 5,
+        "nombre": "Overol Industrial Azul",
+        "categoria": "Uniformes",
+        "precio": 85000,
+        "stock": 15,
+        "imagen": "/assets/img/overol-industrial-azul-real.png",
+        "descripcion": "Overol resistente para trabajo operativo y de planta."
+      }
+    },
+    {
+      "code": "ORIG-CAT-02",
+      "name": "Chaleco Reflectivo Naranja",
+      "category": "OTROS",
+      "description": "Chaleco reflectivo de alta visibilidad para mejorar la seguridad del trabajador en ambientes industriales y zonas de tránsito.",
+      "material": "Poliéster de alta visibilidad con bandas reflectivas",
+      "color": "Naranja",
+      "size": "N/A",
+      "unit": "UNIDAD",
+      "kind": "TERMINADO",
+      "salePrice": 45000,
+      "image": "/assets/img/chaleco-naranja.png",
+      "stock": 8,
+      "minStock": 5,
+      "unitPrice": 0,
+      "legacyCatalog": {
+        "id": 2,
+        "nombre": "Chaleco Reflectivo Naranja",
+        "categoria": "Seguridad",
+        "precio": 45000,
+        "imagen": "/assets/img/chaleco-naranja.png",
+        "descripcion": "Chaleco reflectivo de alta visibilidad para mejorar la seguridad del trabajador en ambientes industriales y zonas de tránsito.",
+        "material": "Poliéster de alta visibilidad con bandas reflectivas",
+        "caracteristicas": [
+          "Alta visibilidad",
+          "Bandas reflectivas",
+          "Diseño liviano",
+          "Cierre frontal"
+        ],
+        "cuidados": [
+          "Lavar a máquina máximo a 40°C",
+          "No utilizar blanqueador",
+          "No planchar directamente sobre las bandas reflectivas",
+          "Secar al aire"
+        ],
+        "tallas": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL"
+        ]
+      },
+      "legacyInventory": {
+        "id": 4,
+        "nombre": "Chaleco Alta Visibilidad",
+        "categoria": "Seguridad",
+        "precio": 18000,
+        "stock": 8,
+        "imagen": "/assets/img/chaleco-naranja.png",
+        "descripcion": "Chaleco reflectivo para señalización y seguridad."
+      }
+    },
+    {
+      "code": "ORIG-CAT-03",
+      "name": "Botas Industriales Negras",
+      "category": "BOTAS",
+      "description": "Botas industriales negras diseñadas para brindar protección y estabilidad durante las jornadas laborales.",
+      "material": "Cuero sintético de alta resistencia con suela antideslizante",
+      "color": "Negro",
+      "size": "N/A",
+      "unit": "PAR",
+      "kind": "TERMINADO",
+      "salePrice": 120000,
+      "image": "/assets/img/botas-industriales-negras.png",
+      "stock": 8,
+      "minStock": 5,
+      "unitPrice": 0,
+      "legacyCatalog": {
+        "id": 3,
+        "nombre": "Botas Industriales Negras",
+        "categoria": "Calzado",
+        "precio": 120000,
+        "imagen": "/assets/img/botas-industriales-negras.png",
+        "descripcion": "Botas industriales negras diseñadas para brindar protección y estabilidad durante las jornadas laborales.",
+        "material": "Cuero sintético de alta resistencia con suela antideslizante",
+        "caracteristicas": [
+          "Suela antideslizante",
+          "Alta resistencia",
+          "Diseño ergonómico",
+          "Protección para ambientes industriales"
+        ],
+        "cuidados": [
+          "Limpiar con un paño húmedo",
+          "No sumergir completamente en agua",
+          "Secar a temperatura ambiente",
+          "No utilizar productos abrasivos"
+        ],
+        "tallas": [
+          "36",
+          "37",
+          "38",
+          "39",
+          "40",
+          "41",
+          "42",
+          "43",
+          "44",
+          "45"
+        ]
+      },
+      "legacyInventory": {
+        "id": 2,
+        "nombre": "Botas de Seguridad",
+        "categoria": "Calzado",
+        "precio": 14333,
+        "stock": 8,
+        "imagen": "/assets/img/botas-industriales-negras.png",
+        "descripcion": "Bota industrial con suela antideslizante y diseño de seguridad."
+      }
+    },
+    {
+      "code": "ORIG-CAT-04",
+      "name": "Casco Industrial Amarillo",
+      "category": "OTROS",
+      "description": "Casco industrial amarillo diseñado para brindar protección de la cabeza durante actividades laborales.",
+      "material": "Polietileno de alta densidad",
+      "color": "Amarillo",
+      "size": "Única",
+      "unit": "UNIDAD",
+      "kind": "TERMINADO",
+      "salePrice": 35000,
+      "image": "/assets/img/casco-industrial-amarillo.png",
+      "stock": 12,
+      "minStock": 5,
+      "unitPrice": 0,
+      "legacyCatalog": {
+        "id": 4,
+        "nombre": "Casco Industrial Amarillo",
+        "categoria": "Seguridad",
+        "precio": 35000,
+        "imagen": "/assets/img/casco-industrial-amarillo.png",
+        "descripcion": "Casco industrial amarillo diseñado para brindar protección de la cabeza durante actividades laborales.",
+        "material": "Polietileno de alta densidad",
+        "caracteristicas": [
+          "Alta resistencia al impacto",
+          "Diseño liviano",
+          "Sistema de ajuste interno",
+          "Alta visibilidad"
+        ],
+        "cuidados": [
+          "Limpiar con agua y jabón neutro",
+          "No utilizar productos químicos abrasivos",
+          "Guardar en un lugar seco",
+          "Revisar periódicamente su estado"
+        ],
+        "tallas": [
+          "Única"
+        ]
+      },
+      "legacyInventory": {
+        "id": 3,
+        "nombre": "Casco Industrial Amarillo",
+        "categoria": "Seguridad",
+        "precio": 28000,
+        "stock": 12,
+        "imagen": "/assets/img/casco-industrial-amarillo.png",
+        "descripcion": "Casco de protección para ambientes industriales."
+      }
+    },
+    {
+      "code": "ORIG-CAT-05",
+      "name": "Uniforme de Gastronomía",
+      "category": "OTROS",
+      "description": "Uniforme de gastronomía diseñado para ofrecer comodidad, presentación profesional y facilidad de movimiento.",
+      "material": "Poliéster y algodón de fácil mantenimiento",
+      "color": "No especificado",
+      "size": "N/A",
+      "unit": "UNIDAD",
+      "kind": "TERMINADO",
+      "salePrice": 75000,
+      "image": "/assets/img/uniforme-gastronomia.png",
+      "stock": 0,
+      "minStock": 5,
+      "unitPrice": 0,
+      "legacyCatalog": {
+        "id": 5,
+        "nombre": "Uniforme de Gastronomía",
+        "categoria": "Gastronomía",
+        "precio": 75000,
+        "imagen": "/assets/img/uniforme-gastronomia.png",
+        "descripcion": "Uniforme de gastronomía diseñado para ofrecer comodidad, presentación profesional y facilidad de movimiento.",
+        "material": "Poliéster y algodón de fácil mantenimiento",
+        "caracteristicas": [
+          "Diseño profesional",
+          "Fácil mantenimiento",
+          "Cómodo para jornadas prolongadas",
+          "Tela resistente"
+        ],
+        "cuidados": [
+          "Lavar a máquina máximo a 40°C",
+          "No utilizar blanqueador",
+          "Planchar a temperatura media",
+          "No lavar en seco"
+        ],
+        "tallas": [
+          "XS",
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL"
+        ]
+      }
+    },
+    {
+      "code": "ORIG-CAT-06",
+      "name": "Buzo Negro",
+      "category": "CHAQUETAS",
+      "description": "Buzo negro de uso corporativo, ideal para complementar diferentes tipos de dotación empresarial.",
+      "material": "Algodón y poliéster",
+      "color": "Negro",
+      "size": "N/A",
+      "unit": "UNIDAD",
+      "kind": "TERMINADO",
+      "salePrice": 65000,
+      "image": "/assets/img/buzo-negro.png",
+      "stock": 0,
+      "minStock": 5,
+      "unitPrice": 0,
+      "legacyCatalog": {
+        "id": 6,
+        "nombre": "Buzo Negro",
+        "categoria": "Dotación",
+        "precio": 65000,
+        "imagen": "/assets/img/buzo-negro.png",
+        "descripcion": "Buzo negro de uso corporativo, ideal para complementar diferentes tipos de dotación empresarial.",
+        "material": "Algodón y poliéster",
+        "caracteristicas": [
+          "Diseño corporativo",
+          "Cómodo y resistente",
+          "Fácil mantenimiento",
+          "Uso empresarial"
+        ],
+        "cuidados": [
+          "Lavar a máquina máximo a 40°C",
+          "No utilizar blanqueador",
+          "Planchar a temperatura media",
+          "No lavar en seco"
+        ],
+        "tallas": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL"
+        ]
+      }
+    },
+    {
+      "code": "ORIG-CAT-07",
+      "name": "Uniforme de Sistemas",
+      "category": "OTROS",
+      "description": "Uniforme de sistemas con diseño corporativo pensado para ambientes administrativos y tecnológicos.",
+      "material": "Algodón y poliéster",
+      "color": "No especificado",
+      "size": "N/A",
+      "unit": "UNIDAD",
+      "kind": "TERMINADO",
+      "salePrice": 80000,
+      "image": "/assets/img/uniforme-sistemas.png",
+      "stock": 0,
+      "minStock": 5,
+      "unitPrice": 0,
+      "legacyCatalog": {
+        "id": 7,
+        "nombre": "Uniforme de Sistemas",
+        "categoria": "Administrativo",
+        "precio": 80000,
+        "imagen": "/assets/img/uniforme-sistemas.png",
+        "descripcion": "Uniforme de sistemas con diseño corporativo pensado para ambientes administrativos y tecnológicos.",
+        "material": "Algodón y poliéster",
+        "caracteristicas": [
+          "Diseño corporativo",
+          "Tela cómoda",
+          "Fácil mantenimiento",
+          "Ideal para ambientes administrativos"
+        ],
+        "cuidados": [
+          "Lavar a máquina máximo a 40°C",
+          "No utilizar blanqueador",
+          "Planchar a temperatura media",
+          "No lavar en seco"
+        ],
+        "tallas": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL"
+        ]
+      }
+    },
+    {
+      "code": "ORIG-CAT-08",
+      "name": "Gafas de Protección",
+      "category": "OTROS",
+      "description": "Gafas de protección diseñadas para proteger los ojos durante actividades laborales que puedan generar partículas o residuos.",
+      "material": "Policarbonato resistente",
+      "color": "No especificado",
+      "size": "Única",
+      "unit": "UNIDAD",
+      "kind": "TERMINADO",
+      "salePrice": 25000,
+      "image": "/assets/img/gafas-proteccion.png",
+      "stock": 0,
+      "minStock": 5,
+      "unitPrice": 0,
+      "legacyCatalog": {
+        "id": 8,
+        "nombre": "Gafas de Protección",
+        "categoria": "Seguridad",
+        "precio": 25000,
+        "imagen": "/assets/img/gafas-proteccion.png",
+        "descripcion": "Gafas de protección diseñadas para proteger los ojos durante actividades laborales que puedan generar partículas o residuos.",
+        "material": "Policarbonato resistente",
+        "caracteristicas": [
+          "Protección ocular",
+          "Diseño liviano",
+          "Lentes resistentes",
+          "Cómodas para uso prolongado"
+        ],
+        "cuidados": [
+          "Limpiar con paño suave",
+          "No utilizar productos abrasivos",
+          "Guardar en un estuche o lugar protegido",
+          "Evitar rayar los lentes"
+        ],
+        "tallas": [
+          "Única"
+        ]
+      }
+    },
+    {
+      "code": "ORIG-INV-01",
+      "name": "Uniforme Empresarial",
+      "category": "OTROS",
+      "description": "Uniforme administrativo institucional con acabados empresariales.",
+      "material": "No especificado",
+      "color": "No especificado",
+      "size": "N/A",
+      "unit": "UNIDAD",
+      "kind": "TERMINADO",
+      "salePrice": 37000,
+      "image": "/assets/img/image.png",
+      "stock": 15,
+      "minStock": 5,
+      "unitPrice": 0,
+      "legacyInventory": {
+        "id": 1,
+        "nombre": "Uniforme Empresarial",
+        "categoria": "Uniformes",
+        "precio": 37000,
+        "stock": 15,
+        "imagen": "/assets/img/image.png",
+        "descripcion": "Uniforme administrativo institucional con acabados empresariales."
+      }
+    },
+    {
+      "code": "ORIG-INV-06",
+      "name": "Parka Impermeable",
+      "category": "CHAQUETAS",
+      "description": "Chaqueta impermeable con protección para lluvia.",
+      "material": "No especificado",
+      "color": "No especificado",
+      "size": "N/A",
+      "unit": "UNIDAD",
+      "kind": "TERMINADO",
+      "salePrice": 95000,
+      "image": "/assets/img/parka-impermeable-amarilla.png",
+      "stock": 5,
+      "minStock": 5,
+      "unitPrice": 0,
+      "legacyInventory": {
+        "id": 6,
+        "nombre": "Parka Impermeable",
+        "categoria": "Ropa Industrial",
+        "precio": 95000,
+        "stock": 5,
+        "imagen": "/assets/img/parka-impermeable-amarilla.png",
+        "descripcion": "Chaqueta impermeable con protección para lluvia."
+      }
+    }
+  ]
+}

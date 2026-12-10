@@ -1,0 +1,31 @@
+meta {
+  name: 03 Listar con filtros (gerente)
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/products?category=CAMISAS&status=true&page=1&limit=10
+  body: none
+  auth: bearer
+}
+
+params:query {
+  category: CAMISAS
+  status: true
+  page: 1
+  limit: 10
+}
+
+auth:bearer {
+  token: {{tokenGerente}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -1,0 +1,25 @@
+meta {
+  name: 08 Quitar foto propia
+  type: http
+  seq: 8
+}
+
+patch {
+  url: {{baseUrl}}/api/auth/profile-settings
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenCliente}}
+}
+
+body:json {
+{
+  "profilePhoto": null
+}
+}
+
+assert {
+  res.status: eq 200
+}

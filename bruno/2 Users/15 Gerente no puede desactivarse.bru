@@ -1,0 +1,30 @@
+meta {
+  name: 15 Gerente no puede desactivarse
+  type: http
+  seq: 15
+}
+
+patch {
+  url: {{baseUrl}}/api/users/{{gerenteId}}/status
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenGerente}}
+}
+
+body:json {
+  {
+    "status": false
+  }
+}
+
+assert {
+  res.status: eq 400
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -1,0 +1,29 @@
+meta {
+  name: 02 Listar (cliente ve solo activos)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/products?page=1&limit=10
+  body: none
+  auth: bearer
+}
+
+params:query {
+  page: 1
+  limit: 10
+}
+
+auth:bearer {
+  token: {{tokenCliente}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

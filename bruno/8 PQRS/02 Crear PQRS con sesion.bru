@@ -1,0 +1,32 @@
+meta {
+  name: 02 Crear PQRS con sesion
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/pqrs
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenCliente}}
+}
+
+body:json {
+  {
+    "tipo": "queja",
+    "descripcion": "La entrega de mi pedido se retrasó más de lo previsto.",
+    "archivo_adjunto": null
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

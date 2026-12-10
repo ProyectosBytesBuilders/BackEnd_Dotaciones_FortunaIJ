@@ -1,0 +1,35 @@
+meta {
+  name: 09 Verificar disponibilidad
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/api/inventory/check-availability
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+body:json {
+  {
+    "items": [
+      {
+        "productId": "{{productId}}",
+        "quantity": 5
+      }
+    ]
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

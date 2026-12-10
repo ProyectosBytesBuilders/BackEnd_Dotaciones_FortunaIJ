@@ -5,23 +5,37 @@ meta {
 }
 
 post {
-  url: http://localhost:3000/api/auth/register
+  url: {{baseUrl}}/api/auth/register
   body: json
-  auth: inherit
+  auth: none
 }
 
 body:json {
   {
-    "name": "Samuel",
-    "email": "samuel@correo.co",
-    "password": "Uno23#56789",
-    "role": "GERENTE_GENERAL"
-    //"status": false 
+
+
+
+
+    "email": "{{clienteEmail}}",
+    "password": "{{clientePassword}}"
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+script:post-response {
+  if (res.status === 200 || res.status === 201) {
+    bru.setEnvVar("tokenCliente", res.body.token);
   }
 }
 
 settings {
   encodeUrl: true
   timeout: 0
-  forwardAuthorizationHeader: false
+}
+
+docs {
+  Siempre crea un CLIENTE. El registro solo acepta email y password; cualquier campo adicional devuelve 400. Si el correo ya existe responde 400.
 }

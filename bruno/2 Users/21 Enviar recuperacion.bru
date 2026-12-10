@@ -1,0 +1,28 @@
+meta {
+  name: 21 Enviar recuperacion
+  type: http
+  seq: 21
+}
+
+post {
+  url: {{baseUrl}}/api/users/{{recoveryUserId}}/forgot-password
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenGerente}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 202
+}
+
+docs {
+  Ejecutar manualmente con recoveryUserId de una cuenta activa y buzón real de prueba bajo tu control. Esperar al menos 60 segundos entre solicitudes.
+  El correo HTML incluye el nombre registrado, logo original incrustado (CID), botón y versión de texto. El enlace apunta a /restablecer-contrasena#token=… y vence en 15 minutos. HTTP 202 no garantiza entrega al buzón; verificar manualmente el mensaje recibido.
+}

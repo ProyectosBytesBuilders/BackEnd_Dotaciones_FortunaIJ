@@ -1,0 +1,28 @@
+meta {
+  name: 09 Rechazar modificación de documento registrado
+  type: http
+  seq: 9
+}
+
+patch {
+  url: {{baseUrl}}/api/auth/profile
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenCliente}}
+}
+
+body:json {
+{
+  "name": "Cliente de prueba",
+  "lastName": "Fortuna",
+  "documentType": "CC",
+  "documentNumber": "CAMBIO-NO-PERMITIDO"
+}
+}
+
+assert {
+  res.status: eq 400
+}

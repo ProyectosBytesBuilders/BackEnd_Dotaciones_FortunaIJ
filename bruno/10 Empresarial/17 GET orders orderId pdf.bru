@@ -1,0 +1,24 @@
+meta {
+  name: 17 GET orders orderId pdf
+  type: http
+  seq: 17
+}
+
+get {
+  url: {{baseUrl}}/api/enterprise/orders/{{orderId}}/pdf
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenCliente}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

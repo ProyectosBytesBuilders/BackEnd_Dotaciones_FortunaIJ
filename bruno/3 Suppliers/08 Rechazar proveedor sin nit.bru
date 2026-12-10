@@ -1,0 +1,42 @@
+meta {
+  name: 08 Rechazar proveedor sin nit (400)
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/api/suppliers
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+body:json {
+  {
+    "name": "Proveedor QA inválido 8",
+    "nit": "",
+    "contactName": "Laura Gómez",
+    "phone": "6010004827",
+    "email": "proveedor-qa@fortuna-demo.example",
+    "address": "Calle 12 # 34-56, Bogotá (DEMO)",
+    "suppliedMaterials": [
+      "Dril",
+      "Gabardina",
+      "Hilos"
+    ],
+    "notes": "Datos ficticios de prueba. No contactar."
+  }
+}
+
+assert {
+  res.status: eq 400
+}
+
+tests {
+  test("Campo nit obligatorio", function() {
+    expect(res.body.errors).to.have.property("nit");
+  });
+}

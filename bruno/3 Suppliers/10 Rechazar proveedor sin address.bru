@@ -1,0 +1,42 @@
+meta {
+  name: 10 Rechazar proveedor sin dirección (400)
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{baseUrl}}/api/suppliers
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+body:json {
+  {
+    "name": "Proveedor QA inválido 10",
+    "nit": "900123456-1",
+    "contactName": "Laura Gómez",
+    "phone": "6010004827",
+    "email": "proveedor-qa@fortuna-demo.example",
+    "address": "",
+    "suppliedMaterials": [
+      "Dril",
+      "Gabardina",
+      "Hilos"
+    ],
+    "notes": "Datos ficticios de prueba. No contactar."
+  }
+}
+
+assert {
+  res.status: eq 400
+}
+
+tests {
+  test("Campo address obligatorio", function() {
+    expect(res.body.errors).to.have.property("address");
+  });
+}

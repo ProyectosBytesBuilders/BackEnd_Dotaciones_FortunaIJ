@@ -1,0 +1,28 @@
+meta {
+  name: 03 Listar inactivos (status=false)
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/users?status=false
+  body: none
+  auth: bearer
+}
+
+params:query {
+  status: false
+}
+
+auth:bearer {
+  token: {{tokenGerente}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

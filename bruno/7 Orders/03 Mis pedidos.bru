@@ -1,0 +1,24 @@
+meta {
+  name: 03 Mis pedidos
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/orders/my
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenCliente}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

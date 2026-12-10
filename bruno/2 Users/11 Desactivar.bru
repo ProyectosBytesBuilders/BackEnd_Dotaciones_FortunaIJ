@@ -1,0 +1,30 @@
+meta {
+  name: 11 Desactivar
+  type: http
+  seq: 11
+}
+
+patch {
+  url: {{baseUrl}}/api/users/{{tempUserId}}/status
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenGerente}}
+}
+
+body:json {
+  {
+    "status": false
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

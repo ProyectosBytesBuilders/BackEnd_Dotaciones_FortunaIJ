@@ -1,53 +1,28 @@
-import express from 'express';
-import cors from 'cors';
-
+import OrderModel from './models/order.model.js';
+import {Favorite,NotificationRead,ReturnRequest,AuditEvent,Verification,ActiveSession,MailOutbox} from './models/enterprise.model.js';
+import {processMail} from './services/enterprise-mail.js';
 import conexion from './config/mongo.config.js';
-import authRoute from './routes/auth.routes.js';
+import { createApp } from './app.js';
 
-// Sin secreto no se pueden firmar tokens: mejor detenerse que arrancar inseguro
-if ( ! process.env.JWT_SECRET ) {
-    console.error( 'Falta la variable JWT_SECRET en el archivo .env' );
-    process.exit( 1 );
+if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
+    console.error('JWT_SECRET es obligatorio y debe tener al menos 32 caracteres.');
+    process.exit(1);
 }
 
-const port = process.env.PORT || 3000;
-const app = express();
+const port = Number(process.env.PORT) || 3000;
+const app = createApp();
 
-conexion();
+const start = async () => {
+    try {
+        await conexion();
+        // Los índices únicos de sesiones, devoluciones y venta presencial deben estar listos antes de aceptar escrituras.
+        await Promise.all([OrderModel,Favorite,NotificationRead,ReturnRequest,AuditEvent,Verification,ActiveSession,MailOutbox].map(model=>model.init()));
+        if(process.env.ENTERPRISE_EMAIL_ENABLED==='true'){const work=()=>processMail().catch(()=>console.error('No se pudo procesar la cola de correo'));work();setInterval(work,60000).unref();}
+        app.listen(port, () => console.log(`Servidor corriendo en http://localhost:${port}`));
+    } catch (error) {
+        console.error('No fue posible iniciar el servidor:', error.message);
+        process.exit(1);
+    }
+};
 
-// Permite que el FrontEnd (otro origen) consuma la API
-app.use( cors({ origin: process.env.CORS_ORIGIN || 'http://localhost:5173' }) );
-
-// Interpretar JSON
-app.use( express.json() );
-
-app.get( '/health', ( req, res ) => {
-    res.json({ msg: 'Servidor de Dotaciones FortunaIJ funcionando' });
-});
-
-// ── Rutas ──
-app.use( '/api/auth', authRoute );
-// Cada integrante agrega aquí las rutas de su módulo, en su rama:
-// app.use( '/api/users', usersRoute );          // Gestión de Usuarios
-// app.use( '/api/products', productsRoute );    // Administración de Inventario
-// app.use( '/api/orders', ordersRoute );        // Gestión de Pedidos
-// app.use( '/api/pqrs', pqrsRoute );            // Gestión de PQRS
-
-// Ruta no encontrada
-// app.use(( req, res ) => {
-//     res.status( 404 ).json({ msg: `Ruta ${ req.method } ${ req.originalUrl } no encontrada` });
-// });
-
-// Manejo de errores no controlados (ej: JSON mal formado en el body)
-// app.use(( error, req, res, next ) => {
-//     if ( error.type === 'entity.parse.failed' ) {
-//         return res.status( 400 ).json({ msg: 'El cuerpo de la petición no es un JSON válido' });
-//     }
-
-//     console.error( error );
-//     res.status( 500 ).json({ msg: 'Error interno del servidor' });
-// });
-
-app.listen( port, () => {
-    console.log( `Servidor corriendo en http://localhost:${ port }` );
-});
+start();

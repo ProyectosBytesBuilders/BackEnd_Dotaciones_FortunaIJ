@@ -1,0 +1,33 @@
+meta {
+  name: 07 Agregar dotacion personalizada
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/api/cart/items
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenCliente}}
+}
+
+body:json {
+  {
+    "productId": "{{productId}}",
+    "quantity": 2,
+    "customization": {
+      "embroidery": "TEXTO",
+      "embroideryDetail": "Fortuna IJ",
+      "embroideryLocation": "Pecho izquierdo",
+      "sampleReference": "Muestra A",
+      "toneNote": "Azul oscuro"
+    }
+  }
+}
+
+assert {
+  res.status: eq 201
+}

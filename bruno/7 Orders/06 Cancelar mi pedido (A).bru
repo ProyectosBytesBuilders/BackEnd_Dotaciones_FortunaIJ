@@ -1,0 +1,34 @@
+meta {
+  name: 06 Cancelar mi pedido (A)
+  type: http
+  seq: 6
+}
+
+patch {
+  url: {{baseUrl}}/api/orders/{{orderId}}/cancel
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenCliente}}
+}
+
+body:json {
+  {
+    "reason": "Ya no lo necesito"
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  Solo funciona mientras el pedido está PENDIENTE. Devuelve el stock y registra una ENTRADA en el Kardex.
+}
