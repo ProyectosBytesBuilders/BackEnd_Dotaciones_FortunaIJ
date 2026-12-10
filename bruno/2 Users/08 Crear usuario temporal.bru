@@ -1,0 +1,46 @@
+meta {
+  name: 08 Crear usuario temporal
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/api/users
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenGerente}}
+}
+
+body:json {
+  {
+    "name": "Usuario Temporal",
+    "lastName": "Borrar",
+    "documentType": "CC",
+    "documentNumber": "1000000099",
+    "email": "temporal@fortuna-demo.example",
+
+    "role": "CLIENTE"
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+script:post-response {
+  if (res.status === 200 || res.status === 201) {
+    bru.setEnvVar("tempUserId", res.body.data._id);
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  Usuario desechable para probar actualizar, desactivar, reactivar y eliminar.
+}

@@ -1,0 +1,30 @@
+meta {
+  name: Renovar Token
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/auth/renew-token
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenCliente}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  if (res.status === 200 || res.status === 201) {
+    bru.setEnvVar("tokenCliente", res.body.token);
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

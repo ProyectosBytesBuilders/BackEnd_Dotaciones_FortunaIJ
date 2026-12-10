@@ -1,0 +1,19 @@
+meta {
+  name: 04 Consultar foto y envío propios
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/auth/profile-settings
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenCliente}}
+}
+
+assert {
+  res.status: eq 200
+}

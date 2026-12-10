@@ -1,0 +1,20 @@
+meta {
+  name: 19 Sin token (401)
+  type: http
+  seq: 19
+}
+
+get {
+  url: {{baseUrl}}/api/users
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 401
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

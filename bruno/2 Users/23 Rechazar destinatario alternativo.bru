@@ -1,0 +1,23 @@
+meta {
+  name: 23 Rechazar destinatario alternativo
+  type: http
+  seq: 23
+}
+
+post {
+  url: {{baseUrl}}/api/users/{{tempUserId}}/forgot-password
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenGerente}}
+}
+
+body:json {
+  {"email": "otro@example.test"}
+}
+
+assert {
+  res.status: eq 400
+}

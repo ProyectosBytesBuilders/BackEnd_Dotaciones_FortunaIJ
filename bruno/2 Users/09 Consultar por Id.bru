@@ -1,0 +1,24 @@
+meta {
+  name: 09 Consultar por Id
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/api/users/{{tempUserId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenGerente}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

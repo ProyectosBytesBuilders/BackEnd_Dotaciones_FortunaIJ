@@ -1,0 +1,20 @@
+vars:pre-request {
+  baseUrl: http://localhost:3000
+}
+
+docs {
+  Colección de pruebas del backend unificado de Dotaciones Fortuna IJ.
+  
+  ORDEN SUGERIDO
+  1. Crear el primer gerente:  npm run seed:gerente   (y opcional: npm run seed:productos)
+  2. Elegir el entorno "local" y rellenar los secretos (contraseñas) en Environments.
+  3. Auth > 02 Login Gerente  (guarda tokenGerente y gerenteId automáticamente)
+  4. Users > crear Admin Inventario y Empleado (guardan sus ids)
+  5. Auth > Login Admin / Empleado / Cliente (guardan cada token)
+  6. Suppliers > Products > Inventory > Cart > Orders > PQRS
+  
+  Las carpetas autenticacion y pedidos se conservan por compatibilidad. Para la suite completa, usa las carpetas numeradas.
+  Las solicitudes usan {{baseUrl}}; selecciona el entorno local antes de enviarlas.
+  Los tokens JWT se guardan solos en las variables del entorno. NUNCA los pegues en las solicitudes
+  ni compartas la carpeta environments con valores reales.
+}

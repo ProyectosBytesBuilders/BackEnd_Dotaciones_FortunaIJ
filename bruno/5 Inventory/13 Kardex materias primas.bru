@@ -1,0 +1,25 @@
+meta {
+  name: 13 Kardex materias primas
+  type: http
+  seq: 13
+}
+
+get {
+  url: {{baseUrl}}/api/inventory/movements?kind=MATERIAL&page=1&limit=100
+  body: none
+  auth: bearer
+}
+
+params:query {
+  kind: MATERIAL
+  page: 1
+  limit: 100
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+assert {
+  res.status: eq 200
+}

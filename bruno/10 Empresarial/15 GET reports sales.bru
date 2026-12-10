@@ -1,0 +1,24 @@
+meta {
+  name: 15 GET reports sales
+  type: http
+  seq: 15
+}
+
+get {
+  url: {{baseUrl}}/api/enterprise/reports/sales?includeSample=false
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenGerente}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

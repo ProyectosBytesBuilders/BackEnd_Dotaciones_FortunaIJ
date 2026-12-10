@@ -1,0 +1,27 @@
+meta {
+  name: Editar PQRS propia
+  type: http
+  seq: 90
+}
+
+patch {
+  url: {{baseUrl}}/api/pqrs/my/{{pqrsId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenCliente}}
+}
+
+body:json {
+  {"tipo":"peticion","asunto":"Solicitud actualizada","descripcion":"Descripción actualizada de la solicitud","archivo_adjunto":null}
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Usar una PQRS propia, no anónima y abierta.
+}

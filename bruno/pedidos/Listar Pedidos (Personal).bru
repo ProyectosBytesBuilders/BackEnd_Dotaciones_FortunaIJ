@@ -1,0 +1,26 @@
+meta {
+  name: Listar Pedidos (Personal)
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/api/orders?status=PENDIENTE&page=1&limit=10
+  body: none
+  auth: bearer
+}
+
+params:query {
+  status: PENDIENTE
+  page: 1
+  limit: 10
+}
+
+auth:bearer {
+  token: {{tokenEmpleado}}
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -1,0 +1,23 @@
+meta {
+  name: 22 Rechazar contrasena administrativa
+  type: http
+  seq: 22
+}
+
+put {
+  url: {{baseUrl}}/api/users/{{tempUserId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenGerente}}
+}
+
+body:json {
+  {"password": "NoPermitir123*"}
+}
+
+assert {
+  res.status: eq 400
+}

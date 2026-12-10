@@ -1,0 +1,26 @@
+meta {
+  name: 01 Actualizar nombre propio
+  type: http
+  seq: 1
+}
+
+patch {
+  url: {{baseUrl}}/api/auth/profile
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenCliente}}
+}
+
+body:json {
+{
+  "name": "Cliente de prueba",
+  "lastName": "Fortuna"
+}
+}
+
+assert {
+  res.status: eq 200
+}

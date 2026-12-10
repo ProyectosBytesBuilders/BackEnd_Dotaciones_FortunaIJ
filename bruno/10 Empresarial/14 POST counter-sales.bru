@@ -1,0 +1,39 @@
+meta {
+  name: 14 POST counter-sales
+  type: http
+  seq: 14
+}
+
+post {
+  url: {{baseUrl}}/api/enterprise/counter-sales
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenEmpleado}}
+}
+
+body:json {
+{
+  "customer": "{{saleCustomerId}}",
+  "phone": "3000000000",
+  "items": [
+    {
+      "product": "{{productId}}",
+      "quantity": 1,
+      "expectedPrice": 85000
+    }
+  ],
+  "requestKey": "{{saleRequestId}}"
+}
+}
+
+assert {
+  res.status: eq 201
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

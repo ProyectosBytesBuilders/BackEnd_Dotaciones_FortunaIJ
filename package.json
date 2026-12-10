@@ -1,0 +1,29 @@
+{
+  "name": "backend-dotaciones-fortuna-ij-unificado",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API REST unificada de Dotaciones Fortuna IJ con Express, MongoDB Atlas y JWT",
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file=.env --watch src/index.js",
+    "start": "node --env-file=.env src/index.js",
+    "seed:gerente": "node --env-file=.env src/scripts/seed-gerente.js",
+    "seed:productos": "node --env-file=.env src/scripts/seed-productos-prueba.js",
+    "test": "node --test",
+    "migrate:document-index": "node --env-file=.env src/scripts/migrate-document-index.js",
+    "seed:originales": "node --env-file=.env src/scripts/seed-productos-originales.js"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.5",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.0.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.11.1",
+    "nodemailer": "^10.6.4"
+  },
+  "allowScripts": {
+    "bcrypt@6.0.0": true
+  }
+}

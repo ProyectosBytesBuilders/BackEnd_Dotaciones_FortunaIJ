@@ -1,0 +1,24 @@
+meta {
+  name: 02 Alertas de stock bajo
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/inventory/alerts/low-stock
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

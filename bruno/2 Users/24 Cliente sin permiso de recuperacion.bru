@@ -1,0 +1,23 @@
+meta {
+  name: 24 Cliente sin permiso de recuperacion
+  type: http
+  seq: 24
+}
+
+post {
+  url: {{baseUrl}}/api/users/{{tempUserId}}/forgot-password
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenCliente}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 403
+}

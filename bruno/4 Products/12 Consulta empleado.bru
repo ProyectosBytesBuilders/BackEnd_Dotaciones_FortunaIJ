@@ -1,0 +1,19 @@
+meta {
+  name: 12 Consulta empleado
+  type: http
+  seq: 12
+}
+
+get {
+  url: {{baseUrl}}/api/products
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenEmpleado}}
+}
+
+assert {
+  res.status: eq 200
+}

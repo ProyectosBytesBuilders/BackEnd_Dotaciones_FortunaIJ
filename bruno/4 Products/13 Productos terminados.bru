@@ -1,0 +1,25 @@
+meta {
+  name: 13 Productos terminados
+  type: http
+  seq: 13
+}
+
+get {
+  url: {{baseUrl}}/api/products?kind=TERMINADO&page=1&limit=100
+  body: none
+  auth: bearer
+}
+
+params:query {
+  kind: TERMINADO
+  page: 1
+  limit: 100
+}
+
+auth:bearer {
+  token: {{tokenGerente}}
+}
+
+assert {
+  res.status: eq 200
+}

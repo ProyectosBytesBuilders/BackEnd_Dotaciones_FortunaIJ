@@ -1,0 +1,24 @@
+meta {
+  name: 10 Empleado sin permiso (403)
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/api/inventory/summary
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenEmpleado}}
+}
+
+assert {
+  res.status: eq 403
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -1,0 +1,13 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {Types} from 'mongoose';
+import {source,planRecipes,makeRecipe} from '../src/scripts/seed-recetas-excel.js';
+import {source as materialsSource} from '../src/scripts/seed-materiales-excel.js';
+import {calculateConsumption} from '../src/services/material-consumption.services.js';
+const materials=materialsSource.materials.map(m=>({...m,_id:new Types.ObjectId(),status:true,kind:'MATERIAL'}));
+const actor=new Types.ObjectId();
+test('Excel contiene 15 productos y 57 recetas por talla',()=>{assert.equal(source.products.length,15);assert.equal(source.products.reduce((n,p)=>n+Object.keys(p.recipes).length,0),57);});
+test('recetas: chaqueta XL usa 2.3 m de tela, 2.5 m de cinta y 1 cremallera',()=>{const plan=planRecipes(materials,actor);const p=plan.find(p=>p.row.code==='PT-EX-003');assert.equal(p.recipe.pending,false);assert.deepEqual(p.recipe.ingredients.map(i=>i.quantity),[2.3,2.5,1]);});
+test('recetas: discrepancias de talla, cordones ausentes y bolsas sin conversión quedan pendientes',()=>{const plan=planRecipes(materials,actor,{threadCode:'INS-EX-001'});for(const code of ['PT-EX-001','PT-EX-002','PT-EX-006','PT-EX-010','PT-EX-015'])assert.equal(plan.find(p=>p.row.code===code).recipe.pending,true);});
+test('recetas: conversión confirmada y consumo compartido se acumulan por material sin descontar bolsa entera',()=>{const plan=planRecipes(materials,actor,{threadCode:'INS-EX-001',buttonsPerBag:20});const p=plan[0];assert.equal(p.recipe.pending,false);const a={...p.target,_id:new Types.ObjectId(),productionRecipe:p.recipe};const map=new Map([[String(a._id),a]]);const out=calculateConsumption([{product:a._id,quantity:2},{product:a._id,quantity:1}],map);assert.equal(out.find(r=>r.unit==='BOLSA').quantity,1.2);assert.equal(out.find(r=>r.unit==='METRO').quantity,4.2);});
+test('importación conserva stock y precio de variante exacta existente',()=>{const existing={...planRecipes(materials,actor)[2].target,_id:new Types.ObjectId(),stock:3,salePrice:199999};const p=planRecipes([...materials,existing],actor).find(p=>p.row.code==='PT-EX-003');assert.equal(p.existing.stock,3);assert.equal(p.target.salePrice,199999);});

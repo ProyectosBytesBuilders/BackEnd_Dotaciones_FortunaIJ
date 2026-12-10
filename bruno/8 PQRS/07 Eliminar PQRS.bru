@@ -1,0 +1,24 @@
+meta {
+  name: 07 Eliminar PQRS
+  type: http
+  seq: 7
+}
+
+delete {
+  url: {{baseUrl}}/api/pqrs/{{pqrsId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenGerente}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -1,0 +1,19 @@
+meta {
+  name: 20 Verificar eliminacion permanente
+  type: http
+  seq: 20
+}
+
+get {
+  url: {{baseUrl}}/api/users/{{tempUserId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenGerente}}
+}
+
+assert {
+  res.status: eq 404
+}

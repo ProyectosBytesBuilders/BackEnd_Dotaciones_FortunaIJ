@@ -1,0 +1,24 @@
+meta {
+  name: 06 GET returns
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/api/enterprise/returns
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenCliente}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

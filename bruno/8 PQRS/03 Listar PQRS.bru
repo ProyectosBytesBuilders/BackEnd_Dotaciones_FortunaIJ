@@ -1,0 +1,24 @@
+meta {
+  name: 03 Listar PQRS
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/pqrs
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenEmpleado}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

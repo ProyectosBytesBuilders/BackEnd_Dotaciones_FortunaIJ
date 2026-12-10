@@ -1,0 +1,28 @@
+meta {
+  name: 05 POST notifications read
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/enterprise/notifications/read
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenCliente}}
+}
+
+body:json {
+{}
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -1,0 +1,26 @@
+meta {
+  name: Cancelar Mi Pedido
+  type: http
+  seq: 7
+}
+
+patch {
+  url: {{baseUrl}}/api/orders/{{orderId}}/cancel
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenCliente}}
+}
+
+body:json {
+  {
+    "reason": "Me equivoqué de talla"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

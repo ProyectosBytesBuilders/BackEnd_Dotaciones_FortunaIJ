@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {Types} from 'mongoose';
+import {readPriceHistory,buildPriceSamples} from '../src/services/price-history.services.js';
+const id=new Types.ObjectId(), actor=new Types.ObjectId();
+const base={_id:id,name:'Pantalón Industrial',salePrice:80000};
+function deps(product, samples=[]){let calls=0;return {Product:{collection:{findOne:async(filter,opts)=>{assert.equal(String(filter._id),String(id));assert.equal(opts.projection.priceHistory,1);return product;}},db:{collection(){calls++;return {find(){return this;},sort(){return this;},limit(){return this;},async toArray(){return samples;}};}}},User:{find(){return {select(){return this;},async lean(){return [{_id:actor,name:'Operador',lastName:'QA'}];}};}},get calls(){return calls;}};}
+test('historial sin cambios no produce error; muestra optativa',async()=>{const d=deps(base);assert.deepEqual((await readPriceHistory(String(id),false,d)).history,[]);assert.equal(d.calls,0);});
+test('historial real conserva responsable y precio; muestra separada',async()=>{const sample={previous:60000,next:65000,date:new Date('2026-03-12'),sampleData:true};const d=deps({...base,priceHistory:[{previous:70000,next:80000,date:new Date('2026-11-12'),by:actor}]},[sample]);const result=await readPriceHistory(String(id),true,d);assert.equal(result.salePrice,80000);assert.equal(result.history.length,2);assert.equal(result.history[0].sampleData,true);assert.equal(result.history[1].by.name,'Operador QA');assert.equal(result.history[1].sampleData,false);});
+test('identificador inválido y referencia inexistente',async()=>{await assert.rejects(readPriceHistory('x',false,deps(null)),e=>e.status===400);await assert.rejects(readPriceHistory(String(id),false,deps(null)),e=>e.status===404);});
+test('muestras deterministas, fechas pasadas, no modifican producto ni pisan historial real',()=>{const now=new Date('2026-12-10T12:00:00Z');const rows=buildPriceSamples([base],now);assert.equal(rows.length,5);assert.deepEqual(rows,buildPriceSamples([base],now));assert.ok(rows.every(r=>r.date<now&&r.sampleData));assert.equal(rows.at(-1).next,base.salePrice);assert.equal(base.priceHistory,undefined);assert.ok(buildPriceSamples([{...base,priceHistory:[{date:'2026-09-01'}]}],now).every(r=>r.date<new Date('2026-09-01')));});

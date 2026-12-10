@@ -1,0 +1,24 @@
+meta {
+  name: 10 Restaurar producto
+  type: http
+  seq: 10
+}
+
+patch {
+  url: {{baseUrl}}/api/products/{{productId}}/restore
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

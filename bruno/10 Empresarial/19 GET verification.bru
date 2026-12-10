@@ -1,0 +1,24 @@
+meta {
+  name: 19 GET verification
+  type: http
+  seq: 19
+}
+
+get {
+  url: {{baseUrl}}/api/enterprise/verification
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenCliente}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -1,0 +1,24 @@
+meta {
+  name: 18 GET sessions
+  type: http
+  seq: 18
+}
+
+get {
+  url: {{baseUrl}}/api/enterprise/sessions
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenCliente}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

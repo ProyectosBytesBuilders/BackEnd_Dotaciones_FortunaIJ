@@ -1,0 +1,40 @@
+meta {
+  name: Crear Pedido
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/orders
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenCliente}}
+}
+
+body:json {
+  {
+    "shippingAddress": {
+      "receiverName": "Samuel Perez",
+      "phone": "3001234567",
+      "address": "Calle 10 # 20-30",
+      "city": "Bogotá",
+      "department": "Cundinamarca",
+      "details": "Apto 301"
+    },
+    "notes": "Entregar en horario de oficina"
+  }
+}
+
+script:post-response {
+  if (res.status === 201) {
+    bru.setEnvVar("orderId", res.body.data._id);
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

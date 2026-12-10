@@ -1,0 +1,33 @@
+meta {
+  name: 04 Salida de material
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/inventory/movements/exit
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+body:json {
+  {
+    "productId": "{{productId}}",
+    "quantity": 2,
+    "referenceDocument": "REM-0001",
+    "reason": "Salida por muestra"
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

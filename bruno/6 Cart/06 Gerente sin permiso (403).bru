@@ -1,0 +1,28 @@
+meta {
+  name: 06 Gerente sin permiso (403)
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/api/cart
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenGerente}}
+}
+
+assert {
+  res.status: eq 403
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  El carrito es solo para clientes.
+}

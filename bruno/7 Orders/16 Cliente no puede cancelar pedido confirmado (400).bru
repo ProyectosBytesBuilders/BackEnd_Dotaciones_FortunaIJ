@@ -1,0 +1,31 @@
+meta {
+  name: 16 Cliente no puede cancelar pedido confirmado (400)
+  type: http
+  seq: 10
+}
+
+patch {
+  url: {{baseUrl}}/api/orders/{{orderId}}/cancel
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenCliente}}
+}
+
+body:json {
+  {
+    "reason": "Intento tardío"
+  }
+}
+
+assert {
+  res.status: eq 400
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+

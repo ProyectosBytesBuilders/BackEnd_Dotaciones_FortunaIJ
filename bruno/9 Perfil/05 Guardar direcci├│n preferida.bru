@@ -1,0 +1,32 @@
+meta {
+  name: 05 Guardar dirección preferida
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{baseUrl}}/api/auth/profile-settings
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenCliente}}
+}
+
+body:json {
+{
+  "preferredShipping": {
+    "receiverName": "Cliente de prueba",
+    "phone": "6010001234",
+    "address": "Calle 12 # 34-56 (DEMO)",
+    "city": "Bogotá",
+    "department": "Bogotá D.C.",
+    "details": "Portería"
+  }
+}
+}
+
+assert {
+  res.status: eq 200
+}

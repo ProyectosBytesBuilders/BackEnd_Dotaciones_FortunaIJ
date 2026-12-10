@@ -1,0 +1,32 @@
+meta {
+  name: 08 PATCH returns returnId
+  type: http
+  seq: 8
+}
+
+patch {
+  url: {{baseUrl}}/api/enterprise/returns/{{returnId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenGerente}}
+}
+
+body:json {
+{
+  "status": "APROBADA",
+  "note": "Solicitud revisada",
+  "restock": false
+}
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

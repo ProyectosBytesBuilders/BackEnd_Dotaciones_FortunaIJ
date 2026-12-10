@@ -1,0 +1,30 @@
+meta {
+  name: 09 Rechazar personalizacion incompleta
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/api/cart/items
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenCliente}}
+}
+
+body:json {
+  {
+    "productId": "{{productId}}",
+    "quantity": 1,
+    "customization": {
+      "embroidery": "LOGO",
+      "embroideryDetail": ""
+    }
+  }
+}
+
+assert {
+  res.status: eq 400
+}

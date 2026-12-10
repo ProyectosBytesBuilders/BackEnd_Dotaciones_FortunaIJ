@@ -1,0 +1,20 @@
+meta {
+  name: Quitar del Carrito
+  type: http
+  seq: 4
+}
+
+delete {
+  url: {{baseUrl}}/api/cart/items/{{productId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenCliente}}
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

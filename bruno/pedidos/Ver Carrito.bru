@@ -1,0 +1,20 @@
+meta {
+  name: Ver Carrito
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/cart
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenCliente}}
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

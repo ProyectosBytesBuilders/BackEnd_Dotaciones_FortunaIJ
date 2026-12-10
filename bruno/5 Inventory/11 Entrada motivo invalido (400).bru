@@ -1,0 +1,23 @@
+meta {
+  name: 11 Entrada motivo invalido (400)
+  type: http
+  seq: 11
+}
+post {
+  url: {{baseUrl}}/api/inventory/movements/entry
+  body: json
+  auth: bearer
+}
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+body:json {
+  {
+    "productId": "{{productId}}",
+    "quantity": 1,
+    "reason": "x"
+  }
+}
+assert {
+  res.status: eq 400
+}

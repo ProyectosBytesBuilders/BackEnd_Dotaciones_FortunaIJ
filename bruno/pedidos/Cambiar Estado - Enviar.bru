@@ -1,0 +1,28 @@
+meta {
+  name: Cambiar Estado - Enviar
+  type: http
+  seq: 11
+}
+
+patch {
+  url: {{baseUrl}}/api/orders/{{orderId}}/status
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenEmpleado}}
+}
+
+body:json {
+  {
+    "status": "ENVIADO",
+    "carrier": "Servientrega",
+    "trackingNumber": "1234567890"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

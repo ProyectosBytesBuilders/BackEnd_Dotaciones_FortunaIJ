@@ -1,0 +1,31 @@
+meta {
+  name: 07 POST returns
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/api/enterprise/returns
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenCliente}}
+}
+
+body:json {
+{
+  "order": "{{orderId}}",
+  "reason": "Solicito devolución del pedido de prueba."
+}
+}
+
+assert {
+  res.status: eq 201
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

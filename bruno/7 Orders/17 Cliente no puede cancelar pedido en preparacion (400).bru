@@ -1,0 +1,31 @@
+meta {
+  name: 17 Cliente no puede cancelar pedido en preparacion (400)
+  type: http
+  seq: 12
+}
+
+patch {
+  url: {{baseUrl}}/api/orders/{{orderId}}/cancel
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenCliente}}
+}
+
+body:json {
+  {
+    "reason": "Intento tardío"
+  }
+}
+
+assert {
+  res.status: eq 400
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+

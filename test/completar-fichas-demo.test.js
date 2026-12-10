@@ -1,0 +1,20 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {Types} from 'mongoose';
+import Product from '../src/models/product.model.js';
+import {source as materialsSource} from '../src/scripts/seed-materiales-excel.js';
+import {source,planRecipes} from '../src/scripts/seed-recetas-excel.js';
+import {makePlan, LACES_CODE} from '../src/scripts/completar-fichas-demo.js';
+import {calculateConsumption} from '../src/services/material-consumption.services.js';
+const actor=new Types.ObjectId();
+function fixtures(){const materials=materialsSource.materials.map(r=>({...r,_id:new Types.ObjectId(),status:true,kind:'MATERIAL'}));const products=planRecipes(materials,actor).map(({target,recipe})=>({...target,_id:new Types.ObjectId(),productionRecipe:recipe}));return [...materials,...products];}
+function applyMock(products,plan){return [...products.map(p=>({...p,...plan.updates.find(u=>String(u.id)===String(p._id))?.set})),...(plan.newMaterial?[plan.newMaterial]:[])];}
+test('completa las 15 fichas Excel, asocia imágenes y mantiene datos previos',async()=>{
+ const products=fixtures(), plan=makePlan(products,actor);assert.equal(plan.targets,15);assert.deepEqual(plan.blocked,[]);assert.equal(plan.newMaterial.code,LACES_CODE);assert.equal(plan.newMaterial.stock,200);assert.equal(plan.updates.length,15);
+ const after=applyMock(products,plan);for(const p of after.filter(p=>p.kind==='TERMINADO')){assert.equal(p.productionRecipe.pending,false);assert.ok(p.image.startsWith('/assets/img/'));const before=products.find(x=>x._id===p._id);assert.equal(p.stock,before.stock);assert.equal(p.salePrice,before.salePrice);assert.equal(p.size,before.size);assert.ok(calculateConsumption([{product:p._id,quantity:1}],new Map([[String(p._id),p]])).length>0);await new Product(p).validate();}
+ await new Product(plan.newMaterial).validate();assert.equal(after.find(p=>p.code==='PT-EX-002').productionRecipe.recipeSize,'34');assert.equal(after.find(p=>p.code==='PT-EX-010').productionRecipe.recipeSize,'14');
+ const repeat=makePlan(after,actor);assert.equal(repeat.newMaterial,null);assert.equal(repeat.updates.length,0);assert.deepEqual(repeat.blocked,[]);
+});
+test('botas 40: dos compras reservan 2.8 m cuero, dos gomas y cuatro cordones',()=>{const products=fixtures();const plan=makePlan(products,actor);const after=applyMock(products,plan);const boot=after.find(p=>p.code==='PT-EX-015');const cons=calculateConsumption([{product:boot._id,quantity:2}],new Map([[String(boot._id),boot]]));assert.equal(cons.length,3);assert.equal(cons.find(i=>String(i.product)===String(plan.newMaterial._id)).quantity,4);assert.equal(cons.find(i=>i.unit==='METRO').quantity,2.8);assert.equal(cons.find(i=>String(i.product)===String(after.find(p=>p.code==='MP-EX-010')._id)).quantity,2);});
+test('respeta fotos reales, fichas listas y conversión previamente confirmada',()=>{const products=fixtures();const p=products.find(p=>p.code==='PT-EX-003');p.image='/assets/img/real.png';const before=p.productionRecipe;const a=planRecipes(products.filter(p=>p.kind==='MATERIAL'),actor,{threadCode:'INS-EX-001',buttonsPerBag:20})[0];const shirt=products.find(p=>p.code==='PT-EX-001');shirt.productionRecipe=a.recipe;const plan=makePlan(products,actor);assert.equal(plan.buttonsPerBag,20);assert.ok(!plan.updates.some(u=>u.code===p.code));assert.deepEqual(p.productionRecipe,before);assert.equal(plan.updates.find(u=>u.code===shirt.code).set.productionRecipe,undefined);assert.throws(()=>makePlan(products,actor,{buttonsPerBag:100}),/incompatible/);});
+test('no inventa materiales del Excel que falten, ni talla fuera de equivalencia ni ficha sin fuente',()=>{const products=fixtures().filter(p=>p.code!=='MP-EX-007');const p=products.find(p=>p.code==='PT-EX-002');p.size='XXXL';products.push({...p,_id:new Types.ObjectId(),code:'OTRO',productionRecipe:{pending:true,sourceCode:'NO-EXISTE'}});const plan=makePlan(products,actor);assert.ok(plan.blocked.some(b=>b.includes('PT-EX-015')));assert.ok(plan.blocked.some(b=>b.includes('PT-EX-002')));assert.ok(plan.blocked.some(b=>b.includes('OTRO')));});

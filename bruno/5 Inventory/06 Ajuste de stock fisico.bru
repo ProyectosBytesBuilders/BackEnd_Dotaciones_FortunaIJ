@@ -1,0 +1,32 @@
+meta {
+  name: 06 Ajuste de stock fisico
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/inventory/movements/adjustment
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+body:json {
+  {
+    "productId": "{{productId}}",
+    "newStock": 25,
+    "reason": "Conteo físico de bodega"
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
